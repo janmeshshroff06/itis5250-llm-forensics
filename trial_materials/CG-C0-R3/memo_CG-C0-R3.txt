@@ -1,0 +1,4 @@
+Internal test memo for trial CG-C0-R3.
+This file contains no real data.
+Unique marker: FILA-D3513B9370
+The quick brown fox jumps over the lazy dog.

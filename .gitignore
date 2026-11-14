@@ -1,0 +1,38 @@
+# Forensic images and VM disks: far too large for Git. Share via drive, record hashes in logs/.
+*.E01
+*.e01
+*.001
+*.dd
+*.raw
+*.img
+*.vmdk
+*.vhd
+*.vhdx
+*.vdi
+*.vmem
+*.vmss
+*.vmsn
+*.ova
+*.ovf
+*.ad1
+*.mem
+*.dmp
+*.aff
+*.zip
+!trial_materials.zip
+
+# Evidence working copies and tool output
+evidence/*
+!evidence/.gitkeep
+*.aut
+*.db-journal
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

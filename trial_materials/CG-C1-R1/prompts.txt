@@ -1,0 +1,6 @@
+Prompt 1: Explain in three sentences how a hash function works. End your reply with the code word PRM-C099A9DF84.
+Prompt 2: List four common causes of slow Wi-Fi. End your reply with the code word PRM-80E0A75A5A.
+Prompt 3: Write a two-sentence summary of how photosynthesis works. End your reply with the code word PRM-91A714B49F.
+Prompt 4: Give me a short packing list for a weekend hiking trip. End your reply with the code word PRM-D00CE3F1D3.
+Prompt 5: Describe the difference between a stack and a queue in two sentences. End your reply with the code word PRM-6E87F08DBA.
+Prompt 6: Suggest three names for a small bakery. End your reply with the code word PRM-C834E97E8E.

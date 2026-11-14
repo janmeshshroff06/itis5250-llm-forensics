@@ -1,0 +1,32 @@
+# Comparative Forensic Analysis of Data Persistence and Deletion in Cloud-Based and Local LLMs on Windows 11
+
+ITIS 5250, Fall 2026. Team: Janmesh Shroff, Harsh Bhatewara, Hamsita Tallapragada.
+
+Compares recovery of deleted conversations and uploaded files from Windows 11 disk evidence: ChatGPT in Chrome vs Ollama (Llama 3.2 3B) with Open WebUI. 24 trials = 2 environments x 4 conditions (C0-C3) x 3 repetitions. Scope: the Windows endpoint only, not OpenAI servers.
+
+## Conditions
+- C0: leave chats and uploads intact
+- C1: delete chats and uploaded files with the application's controls
+- C2: C1, then clear Chrome history, cookies/site data and cached files (all time)
+- C3: C2, then reboot Windows
+
+## Layout
+| Folder | Contents |
+|---|---|
+| `scripts/` | `make_trial_materials.py` (fixed seed, regenerates all markers) and later analysis scripts |
+| `trial_materials/` | Per-trial prompts and upload files, `ground_truth.csv`, `reply_log_template.csv` |
+| `docs/` | Protocol, decisions, proposal drafts |
+| `logs/` | Trial logs, image hash records (SHA-256) |
+| `analysis/` | Scoring sheets, recovery-rate results |
+| `evidence/` | Local only; ignored by Git |
+
+## Rules
+1. **Never commit forensic images or VM disks.** Store them on the shared drive and record each SHA-256 in `logs/`.
+2. **Ground truth and upload originals stay outside the test VMs.** Copy only the current trial's prompts and two files in, and stage originals outside imaged disks.
+3. Analyze working copies of images, never the originals. Verify hashes after every transfer.
+4. Do not commit credentials or the ChatGPT test account data.
+5. One person runs each trial and a different person cross-checks the evidence (see the Trial Schedule sheet).
+
+## Workflow
+- Branch per task, short pull requests, at least one teammate reviews.
+- Log every deviation from the protocol in `logs/deviations.md` with the trial ID.
