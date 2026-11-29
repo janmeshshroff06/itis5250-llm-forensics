@@ -35,7 +35,7 @@ REPO="$(cd "$(dirname "$0")/.." && pwd)"
 HASHES="$REPO/logs/hashes.csv"
 WORK="${EVIDENCE_DIR:-$REPO/evidence}/$TRIAL"
 RAW="$WORK/disk.raw"
-UTM_DOCS="${UTM_DOCS:-$HOME/Library/Containers/com.utmapp.UTM/Data/Documents}"
+UTM_DOCS="${UTM_DOCS:-$HOME/itis5250-vms}"  # VMs moved here with UTM's Move button; macOS blocks shell reads of UTM's own container
 case "$TRIAL" in
   CG-*) VM="${CG_VM:-CG-base}" ;;
   OL-*) VM="${OL_VM:-OL-base}" ;;
@@ -44,21 +44,38 @@ esac
 command -v qemu-img >/dev/null || die "qemu-img missing: brew install qemu"
 command -v utmctl >/dev/null || die "utmctl missing: install UTM (brew install --cask utm)"
 
+VMDIR="$UTM_DOCS/$VM.utm"
+SNAP_PLIST="${SNAP_PLIST:-$VMDIR/snapshots.plist}"
+
 find_disk() {
   if [ -n "${DISK:-}" ]; then
     [ -f "$DISK" ] || die "DISK not found: $DISK"
     return
   fi
   local n=0 f
-  for f in "$UTM_DOCS/$VM.utm/Data/"*.qcow2; do
+  for f in "$VMDIR/Data/"*.qcow2; do
     [ -f "$f" ] || continue
     n=$((n + 1)); DISK="$f"
   done
-  [ "$n" -eq 1 ] || die "found $n qcow2 files for $VM in $UTM_DOCS/$VM.utm/Data; set DISK=<path>"
+  [ "$n" -eq 1 ] || die "found $n qcow2 files for $VM in $VMDIR/Data; set DISK=<path>"
 }
 
-snap_exists() {  # true if the qcow2 has an internal snapshot tagged $TRIAL
-  qemu-img snapshot -U -l "$DISK" | awk 'NR > 2 { print $2 }' | grep -qx "$TRIAL"
+# UTM names snapshots in its own snapshots.plist ("Title"), but tags the internal
+# qcow2 snapshot with a UUID ("BackendIdentifier"). qemu-img needs that tag.
+snap_tag() {  # prints the qcow2 tag of the UTM snapshot titled $TRIAL, or nothing
+  [ -f "$SNAP_PLIST" ] || return 0
+  python3 -I -c '
+import plistlib, sys
+p = plistlib.load(open(sys.argv[1], "rb"))
+m = [s.get("BackendIdentifier", "") for s in p.get("Snapshots", []) if s.get("Title") == sys.argv[2]]
+if len(m) > 1: sys.exit("more than one UTM snapshot titled " + sys.argv[2])
+print(m[0] if m else "")' "$SNAP_PLIST" "$TRIAL"
+}
+
+snap_exists() {  # true if UTM has a snapshot titled $TRIAL AND its tag is inside the qcow2
+  TAG=$(snap_tag)
+  [ -n "$TAG" ] || return 1
+  qemu-img snapshot -U -l "$DISK" | awk 'NR > 2 { print $2 }' | grep -qx "$TAG"
 }
 
 logged_hash() {
@@ -74,8 +91,8 @@ convert_snapshot() {
   free=$(df -g "$WORK" | awk 'NR == 2 { print $4 }')
   [ "$free" -ge "${MIN_FREE_GB:-80}" ] || die "only ${free} GB free in $WORK (need ${MIN_FREE_GB:-80})"
   [ ! -e "$RAW" ] || die "$RAW already exists; remove it or use release first"
-  echo "Converting snapshot $TRIAL of $VM to $RAW"
-  qemu-img convert -p -O raw -l "snapshot.name=$TRIAL" "$DISK" "$RAW"
+  echo "Converting snapshot $TRIAL (qcow2 tag $TAG) of $VM to $RAW"
+  qemu-img convert -p -O raw -l "snapshot.name=$TAG" "$DISK" "$RAW"
 }
 
 case "$CMD" in
@@ -83,21 +100,21 @@ case "$CMD" in
     utmctl status "$VM" | grep -qi stopped \
       || die "$VM is not stopped. Run: utmctl suspend $VM && utmctl stop $VM --force"
     find_disk
-    snap_exists && die "snapshot $TRIAL already exists in $DISK"
+    [ -z "$(snap_tag)" ] || die "UTM already has a snapshot titled $TRIAL for $VM"
     [ -z "$(logged_hash)" ] || die "logs/hashes.csv already has a disk.raw hash for $TRIAL"
     mkdir -p "$WORK"
 
     echo "[1/3] Creating UTM snapshot $TRIAL (preserved original)"
     utmctl snapshot create "$VM" --name "$TRIAL"
-    snap_exists || die "UTM did not create an internal qcow2 snapshot named $TRIAL in $DISK.
-Check 'utmctl snapshot list $VM' and 'qemu-img snapshot -l $DISK'; this workflow needs internal snapshots."
+    snap_exists || die "UTM did not create an internal qcow2 snapshot for $TRIAL in $DISK.
+Check $SNAP_PLIST and 'qemu-img snapshot -U -l $DISK'; this workflow needs internal snapshots."
 
     echo "[2/3] Converting to raw"
     convert_snapshot
 
     echo "[3/3] Hashing"
     H=$(sha "$RAW")
-    echo "$TRIAL,disk.raw (UTM snapshot $TRIAL of $VM),$H,$(now),$OPERATOR," >> "$HASHES"
+    echo "$TRIAL,disk.raw (UTM snapshot $TRIAL = qcow2 tag $TAG of $VM),$H,$(now),$OPERATOR," >> "$HASHES"
     echo "SHA-256 $H logged in logs/hashes.csv"
     echo "Next: restore baseline (utmctl snapshot restore $VM --snapshot baseline), then export"
     echo "artifacts and score as in docs/run_sheet_utm.md step 4."

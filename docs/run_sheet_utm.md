@@ -23,14 +23,15 @@ Anything else you do differently goes in `logs/deviations.md` with the trial ID.
 - At the end, copy both VM bundles (`CG-base.utm`, `OL-base.utm`, holding all trial snapshots) to the shared drive and record their SHA-256 in `logs/hashes.csv`.
 
 ### Pilot checks for the snapshot workflow (once, before trial 1)
-- [ ] After `process_trial.sh acquire` on the pilot, `qemu-img snapshot -U -l <disk>.qcow2` lists the trial's snapshot (the script stops if UTM made something else).
+- [ ] After `process_trial.sh acquire` on the pilot, the trial's snapshot is listed. UTM tags the internal qcow2 snapshot with a UUID (`BackendIdentifier` in `<VM>.utm/snapshots.plist`), not the trial ID. The script looks the tag up there, checks it with `qemu-img snapshot -U -l`, and stops if either is missing. (Checked on OL-base: `baseline` → tag `09044CF7-…`, present in the qcow2.)
 - [ ] Restore baseline, boot and shut down the VM, then run `process_trial.sh regen <pilot ID>`: it must print `OK`. This shows that restoring baseline and running later trials leave the earlier snapshot unchanged.
 - [ ] Note the real size of `disk.raw` (`du -h`) and how much the qcow2 grew per trial.
 
 ## One-time setup (both VMs)
 - [ ] Get the official **Windows 11 ARM64 ISO** from Microsoft (microsoft.com/software-download/windows11arm64). Record the ISO's file name and SHA-256 in `logs/deviations.md`.
 - [ ] UTM → Create a New Virtual Machine → **Virtualize** → **Windows**. Tick "Install Windows 10 or higher" and "Install drivers and SPICE tools". Select the ISO. RAM 8192 MB, 6 CPU cores, disk **60 GB**. Name the VMs `CG-base` and `OL-base`.
-- [ ] VM settings before first boot: **Sharing → Directory Share Mode: None** (no WebDAV share). Network: **Shared Network** (the host is reachable at `192.168.64.1`). Keep Clipboard Sharing **on** (needed for pasting prompts and copying replies).
+- [ ] Move each VM out of UTM's own storage: select it, click **Move** in the toolbar, and save it in `~/itis5250-vms/` (outside the repo). macOS blocks Terminal and scripts from reading UTM's private container, so `qemu-img` and `process_trial.sh` can only reach the disk there.
+- [ ] VM settings before first boot: **Sharing → Directory Share Mode: None**, or leave the shared-directory Path empty, so no folder is shared over WebDAV. Network: **Shared Network** (the host is reachable at `192.168.64.1`). Keep Clipboard Sharing **on** (needed for pasting prompts and copying replies).
 - [ ] Install Windows with a local account (Windows 11 Pro: "Sign-in options → Domain join instead" / `oobe\bypassnro` if setup forces a Microsoft account). Install the SPICE guest tools from the drive UTM mounts.
 - [ ] **BitLocker / device encryption OFF**: Settings → Privacy & security → Device encryption → Off, and check with `manage-bde -status` (should say "Fully Decrypted").
 - [ ] Turn off Windows Search indexing (`services.msc` → Windows Search → Disabled) and OneDrive (uninstall it, or unlink it and stop it starting automatically).
@@ -91,7 +92,7 @@ All host commands are run from the repo folder on the Mac.
   ```bash
   scripts/process_trial.sh acquire <ID> <operator>
   ```
-  This snapshots the stopped VM as `<ID>` (the preserved original), converts that snapshot to `evidence/<ID>/disk.raw` and appends its SHA-256 to `logs/hashes.csv`. It finds the disk in `~/Library/Containers/com.utmapp.UTM/Data/Documents/<VM>.utm/Data/`. If the script can't find it, set `DISK=<path to .qcow2>`.
+  This snapshots the stopped VM as `<ID>` (the preserved original), converts that snapshot to `evidence/<ID>/disk.raw` and appends its SHA-256 to `logs/hashes.csv`. It finds the disk in `~/itis5250-vms/<VM>.utm/Data/`. If the script can't find it, set `DISK=<path to .qcow2>`.
 - [ ] Memory: not collected on UTM (see "Platform differences"), unless the pilot settled on a tested method.
 - [ ] Restore "baseline" for the next trial (`utmctl snapshot restore <VM> --snapshot baseline`). Never delete or overwrite a trial snapshot.
 - [ ] **CG only, after imaging:** delete the trial's chat from the ChatGPT account if it is still there (C0 trials), so later trials start with the same empty sidebar. Do this from a VM restored to baseline, then restore baseline again. Log it in `logs/deviations.md` the first time.
