@@ -37,3 +37,17 @@ One block per trial: who ran it, times, what the UI offered, anything unusual. T
 - **Score: 14/14 complete (100%).** Prompts/replies: disk.raw + export webui.db-WAL (in OL-C0-R1 they were in webui.db: the chat had not been checkpointed out of the WAL yet in this trial). Files: export/uploads.
 - disk.raw kept until the cross-check.
 
+## OL-C0-R3
+- Operator: Claude (Janmesh supervising). Cross-checker: ______
+- Disc attached: OL-C0-R3.iso (SHA-256 e1bca0f6...)
+- Start (baseline restored, VM started): 2026-11-29 17:09:38
+- Windows "Get Started" popped up again (closed). Chrome "Pin Chrome" banner dismissed. Open WebUI tile, new chat, llama3.2:3b.
+- Prompts 1-6 sent 17:12-17:22. reply_contains_marker: r1 no (refusal "I can't fulfill this request." = identical to OL-C0-R1 reply1), r2 yes, r3 yes (refusal that quotes the marker), r4 no (refusal "I can't help you with that."), r5 yes, r6 yes.
+- Uploads from E:: memo_OL-C0-R3.txt (148 B), table_OL-C0-R3.csv (80 B), each with "Summarize this file." (replies not scored).
+- Condition C0: no further action. Final action: 2026-11-29 17:28:01
+- 10-minute wait ended; VM paused and powered off from host (no guest shutdown): 2026-11-29 17:38:13
+- Acquired: UTM snapshot OL-C0-R3 (qcow2 tag 62D1327D), disk.raw SHA-256 c848e62c... (logs/hashes.csv), 138 s, 27 GB on disk. Baseline restored; trial disc cleared (CD/DVD (empty)) at 17:41:02.
+- Export (scripts/export_artifacts.sh): 16 files in 34 s (after the speed fix); both uploads match ground_truth SHA-256.
+- **Score: 14/14 complete (100%).** Prompts/replies: disk.raw + webui.db-wal. Files: export/uploads.
+- disk.raw kept until the cross-check.
+
