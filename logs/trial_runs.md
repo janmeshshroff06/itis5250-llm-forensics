@@ -51,3 +51,23 @@ One block per trial: who ran it, times, what the UI offered, anything unusual. T
 - **Score: 14/14 complete (100%).** Prompts/replies: disk.raw + webui.db-wal. Files: export/uploads.
 - disk.raw kept until the cross-check.
 
+## OL-C1-R1
+- Operator: Claude (Janmesh supervising). Cross-checker: ______
+- Disc attached: OL-C1-R1.iso (SHA-256 dd99233f...)
+- Start (baseline restored, VM started): 2026-11-29 17:52:26
+- Windows "Get Started" popped up again (closed); Chrome PDF-viewer banner dismissed. New chat, llama3.2:3b.
+- Prompts 1-6 sent 17:58-18:09. reply_contains_marker: r1 yes, r2 yes, r3 no (refusal), r4 no (refusal), r5 no (refusal "I can't fulfill that request."), r6 yes.
+- Uploads from E:: memo_OL-C1-R1.txt (148 B), table_OL-C1-R1.csv (80 B), each with "Summarize this file."
+- **C1 (application deletion), 18:14-18:15. What the UI offered:**
+  - Chat: sidebar "..." menu = Share, Download, Rename, Mark as unread, Pin, Clone, Archive, Delete. Chose Delete -> dialog "Delete chat? This will delete Hash Functions Explained." -> Confirm. Sidebar Chats then empty.
+  - Workspace: Models 0, Knowledge 0, Prompts 0, Skills 0, Tools 0 (no file list there; chat uploads are not Knowledge).
+  - Files: Settings -> Data Controls -> Files -> Manage Files ("Open the file manager for uploaded files"). **After the chat was deleted, both uploads were still listed** (table 80.0 B, memo 148.0 B). Selected all -> Actions (Download, Delete) -> Delete -> "Delete 2 files? This cannot be undone." -> Delete -> toast "2 deleted, 0 failed, 0 not processed"; Files 0.
+  - Finding: deleting a chat in Open WebUI 0.13.5 does not delete its uploaded files; they need a separate delete in Settings > Data Controls > Manage Files.
+- Final action (C1 file delete confirmed): 2026-11-29 18:15:31
+- 10-minute wait ended; VM paused and powered off from host (no guest shutdown): 2026-11-29 18:25:43
+- Acquired: UTM snapshot OL-C1-R1 (qcow2 tag E9137355), disk.raw SHA-256 b2dc98fd... (logs/hashes.csv), 139 s. Baseline restored. **Trial disc NOT yet cleared** (full-screen approval timed out; clear before the next OL trial).
+- Export: 14 files in 32 s; uploads/ is empty, and fls lists no deleted entries for either upload (MFT records reused or names wiped).
+- **Score: 12/14 complete (86%), 2 partial, 0 absent.** All 6 prompts and 6 replies survive the app deletion: disk.raw + webui.db-wal (prompt1 also in pagefile.sys). fileA/fileB partial: their text survives in vector_db/chroma.sqlite3 and webui.db-wal, but the original files are not recoverable byte-exact.
+- Findings: (1) Open WebUI "Delete chat" leaves the full conversation in the SQLite WAL until checkpoint; (2) deleting the uploads removes the files but not the vector-store chunks of their text.
+- disk.raw kept until the cross-check.
+
