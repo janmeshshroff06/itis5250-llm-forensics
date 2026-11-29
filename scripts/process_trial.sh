@@ -1,57 +1,134 @@
 #!/usr/bin/env bash
-# Process ONE trial end to end on the Mac host, keeping only small results,
-# so only one disk image exists at a time.
+# One-trial-at-a-time evidence handling on a Mac/UTM host (see docs/run_sheet_utm.md).
 #
-#   scripts/process_trial.sh <TRIAL_ID> <path/to/vm-disk.qcow2> [operator]
+# The preserved original of each trial is a UTM snapshot named after the trial,
+# stored inside the VM's qcow2 disk. Snapshots share unchanged blocks with the
+# baseline, so 12 trials per VM cost a few GB each instead of a full image each.
+# The raw image is a derived working copy: qemu-img rebuilds it byte-identically
+# from the snapshot, so it can be deleted after scoring and re-created later.
 #
-# Run it AFTER the condition is applied, the 10-minute wait is over and the VM
-# is paused (UTM: Pause button, or `utmctl suspend <vm>`).
+#   scripts/process_trial.sh acquire <TRIAL_ID> [operator]
+#       VM must be stopped (utmctl suspend, then utmctl stop --force).
+#       Creates snapshot <TRIAL_ID>, converts it to evidence/<TRIAL_ID>/disk.raw,
+#       logs the raw image's SHA-256 in logs/hashes.csv.
+#   scripts/process_trial.sh regen <TRIAL_ID>
+#       Re-creates disk.raw from the snapshot and checks it against the logged hash.
+#   scripts/process_trial.sh release <TRIAL_ID>
+#       After scoring AND cross-checking: verifies disk.raw against the logged
+#       hash, then deletes it. The snapshot stays.
 #
-# Steps: hash the VM disk -> convert to a sparse raw image -> hash it -> score
-# it -> keep hits/scores -> delete the raw image. Hashes go to logs/hashes.csv.
-# Requires: qemu-img (brew install qemu), python3. Optional: pip3 install pyahocorasick
+# Environment overrides: CG_VM / OL_VM (default CG-base / OL-base), DISK (path
+# to the qcow2 if auto-detection fails), EVIDENCE_DIR, MIN_FREE_GB (default 80).
+# Needs: utmctl (installed with UTM), qemu-img (brew install qemu), shasum.
+# Written for macOS's bash 3.2.
 set -euo pipefail
 
-TRIAL="${1:?trial id, e.g. OL-C1-R1}"
-DISK="${2:?path to the VM's .qcow2 disk}"
+usage() { sed -n '2,24p' "$0" | sed 's/^# \{0,1\}//'; exit 1; }
+die() { echo "ERROR: $*" >&2; exit 1; }
+
+CMD="${1:-}"; TRIAL="${2:-}"
+[ -n "$CMD" ] && [ -n "$TRIAL" ] || usage
+[[ "$TRIAL" =~ ^(CG|OL)-C[0-3]-R[1-3]$ ]] || die "bad trial id: $TRIAL"
 OPERATOR="${3:-$(whoami)}"
+
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
+HASHES="$REPO/logs/hashes.csv"
 WORK="${EVIDENCE_DIR:-$REPO/evidence}/$TRIAL"
 RAW="$WORK/disk.raw"
+UTM_DOCS="${UTM_DOCS:-$HOME/Library/Containers/com.utmapp.UTM/Data/Documents}"
+case "$TRIAL" in
+  CG-*) VM="${CG_VM:-CG-base}" ;;
+  OL-*) VM="${OL_VM:-OL-base}" ;;
+esac
 
-[[ "$TRIAL" =~ ^(CG|OL)-C[0-3]-R[1-3]$ ]] || { echo "bad trial id: $TRIAL"; exit 1; }
-[[ -f "$DISK" ]] || { echo "disk not found: $DISK"; exit 1; }
-command -v qemu-img >/dev/null || { echo "install qemu first: brew install qemu"; exit 1; }
-mkdir -p "$WORK"
+command -v qemu-img >/dev/null || die "qemu-img missing: brew install qemu"
+command -v utmctl >/dev/null || die "utmctl missing: install UTM (brew install --cask utm)"
 
-need=$(( $(qemu-img info --output=json "$DISK" | python3 -c 'import json,sys;print(json.load(sys.stdin)["actual-size"])') / 1024 / 1024 / 1024 + 5 ))
-free=$(df -g "$WORK" | awk 'NR==2{print $4}')
-(( free > need )) || { echo "only ${free} GB free, need ~${need} GB"; exit 1; }
+find_disk() {
+  if [ -n "${DISK:-}" ]; then
+    [ -f "$DISK" ] || die "DISK not found: $DISK"
+    return
+  fi
+  local n=0 f
+  for f in "$UTM_DOCS/$VM.utm/Data/"*.qcow2; do
+    [ -f "$f" ] || continue
+    n=$((n + 1)); DISK="$f"
+  done
+  [ "$n" -eq 1 ] || die "found $n qcow2 files for $VM in $UTM_DOCS/$VM.utm/Data; set DISK=<path>"
+}
 
+snap_exists() {  # true if the qcow2 has an internal snapshot tagged $TRIAL
+  qemu-img snapshot -U -l "$DISK" | awk 'NR > 2 { print $2 }' | grep -qx "$TRIAL"
+}
+
+logged_hash() {
+  [ -f "$HASHES" ] || return 0
+  awk -F, -v t="$TRIAL" '$1 == t && $2 ~ /^disk\.raw/ { h = $3 } END { print h }' "$HASHES"
+}
+
+sha() { shasum -a 256 "$1" | cut -d' ' -f1; }
 now() { date '+%Y-%m-%d %H:%M:%S'; }
-log_hash() { echo "$TRIAL,$1,$2,$(now),$OPERATOR," >> "$REPO/logs/hashes.csv"; }
 
-echo "[1/5] hashing acquired VM disk (original evidence)"
-H_SRC=$(shasum -a 256 "$DISK" | cut -d' ' -f1)
-log_hash "$(basename "$DISK")" "$H_SRC"
+convert_snapshot() {
+  local free
+  free=$(df -g "$WORK" | awk 'NR == 2 { print $4 }')
+  [ "$free" -ge "${MIN_FREE_GB:-80}" ] || die "only ${free} GB free in $WORK (need ${MIN_FREE_GB:-80})"
+  [ ! -e "$RAW" ] || die "$RAW already exists; remove it or use release first"
+  echo "Converting snapshot $TRIAL of $VM to $RAW"
+  qemu-img convert -p -O raw -l "snapshot.name=$TRIAL" "$DISK" "$RAW"
+}
 
-echo "[2/5] converting to sparse raw image"
-qemu-img convert -O raw "$DISK" "$RAW"
-H_SRC2=$(shasum -a 256 "$DISK" | cut -d' ' -f1)
-[[ "$H_SRC" == "$H_SRC2" ]] || { echo "VM disk changed during conversion - was the VM paused?"; exit 1; }
+case "$CMD" in
+  acquire)
+    utmctl status "$VM" | grep -qi stopped \
+      || die "$VM is not stopped. Run: utmctl suspend $VM && utmctl stop $VM --force"
+    find_disk
+    snap_exists && die "snapshot $TRIAL already exists in $DISK"
+    [ -z "$(logged_hash)" ] || die "logs/hashes.csv already has a disk.raw hash for $TRIAL"
+    mkdir -p "$WORK"
 
-echo "[3/5] hashing raw image"
-H_RAW=$(shasum -a 256 "$RAW" | cut -d' ' -f1)
-log_hash "disk.raw" "$H_RAW"
+    echo "[1/3] Creating UTM snapshot $TRIAL (preserved original)"
+    utmctl snapshot create "$VM" --name "$TRIAL"
+    snap_exists || die "UTM did not create an internal qcow2 snapshot named $TRIAL in $DISK.
+Check 'utmctl snapshot list $VM' and 'qemu-img snapshot -l $DISK'; this workflow needs internal snapshots."
 
-echo "[4/5] scoring"
-python3 "$REPO/scripts/score_evidence.py" --trial "$TRIAL" --evidence "$WORK" \
-  | tee "$WORK/score_summary.txt"
+    echo "[2/3] Converting to raw"
+    convert_snapshot
 
-echo "[5/5] removing raw image (hash is in logs/hashes.csv)"
-if [[ "${KEEP_RAW:-0}" == "1" ]]; then
-  echo "KEEP_RAW=1: keeping $RAW"
-else
-  rm -f "$RAW"
-fi
-echo "Done: $TRIAL. Commit analysis/item_scores.csv, analysis/hits/$TRIAL.csv and logs/. Then restore the VM to 'baseline'."
+    echo "[3/3] Hashing"
+    H=$(sha "$RAW")
+    echo "$TRIAL,disk.raw (UTM snapshot $TRIAL of $VM),$H,$(now),$OPERATOR," >> "$HASHES"
+    echo "SHA-256 $H logged in logs/hashes.csv"
+    echo "Next: restore baseline (utmctl snapshot restore $VM --snapshot baseline), then export"
+    echo "artifacts and score as in docs/run_sheet_utm.md step 4."
+    ;;
+
+  regen)
+    find_disk
+    snap_exists || die "no snapshot $TRIAL in $DISK"
+    H0=$(logged_hash); [ -n "$H0" ] || die "no logged disk.raw hash for $TRIAL"
+    mkdir -p "$WORK"
+    convert_snapshot
+    H=$(sha "$RAW")
+    if [ "$H" = "$H0" ]; then
+      echo "OK: rebuilt disk.raw matches the logged hash $H0"
+    else
+      die "MISMATCH: rebuilt $H, logged $H0. Do not analyze; log it in logs/deviations.md"
+    fi
+    ;;
+
+  release)
+    [ -f "$RAW" ] || die "$RAW not found"
+    [ -f "$REPO/analysis/hits/$TRIAL.csv" ] || [ "${FORCE:-0}" = 1 ] \
+      || die "analysis/hits/$TRIAL.csv missing: score and cross-check first (FORCE=1 to override)"
+    find_disk
+    snap_exists || die "no snapshot $TRIAL in $DISK: refusing to delete the only copy"
+    H0=$(logged_hash); [ -n "$H0" ] || die "no logged disk.raw hash for $TRIAL"
+    H=$(sha "$RAW")
+    [ "$H" = "$H0" ] || die "disk.raw hash $H differs from logged $H0: keeping it; log in logs/deviations.md"
+    rm -f "$RAW"
+    echo "Deleted $RAW (hash verified; rebuild with: $0 regen $TRIAL)"
+    ;;
+
+  *) usage ;;
+esac

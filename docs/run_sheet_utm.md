@@ -1,0 +1,113 @@
+# Run sheet: UTM on Apple Silicon (one copy per trial)
+
+The UTM version of `docs/run_sheet.md`, for macOS hosts on Apple Silicon (tested setup: Apple M5, 16 GB RAM, UTM 5.0.9, qemu-img 11.1.3). The steps and the 10-minute delay are the same as in the VirtualBox sheet. Only the platform-specific steps change, and each change is listed under "Platform differences" below so it can go into `logs/deviations.md` and the paper.
+Anything else you do differently goes in `logs/deviations.md` with the trial ID.
+
+**Never clone, copy or open this repo, `ground_truth.csv` or any other trial's files inside a VM.** The VM only ever sees the current trial's two upload files, through a read-only host share.
+
+## Platform differences from the VirtualBox sheet
+| VirtualBox sheet | UTM version | Why |
+|---|---|---|
+| Windows 11 x64 | **Windows 11 ARM64** (QEMU backend; Apple Virtualization cannot run Windows) | Apple Silicon only runs ARM guests at full speed |
+| `\\VBOXSVR\trial` shared folder | **Read-only SMB share from macOS** (`\\192.168.64.1\trial`) | UTM's Windows folder sharing uses SPICE WebDAV, and the Windows WebDAV client caches opened files on the guest disk (`TfsStore`). That would put the upload originals on the imaged disk |
+| VirtualBox pause, copy `.vdi` | `utmctl suspend` (pause), then `utmctl stop --force` (host-side power off, no guest shutdown), then `qemu-img convert -O raw` | Reading a qcow2 while QEMU still has it open can give an inconsistent image. Force stop flushes QEMU's host-side caches without the guest doing any shutdown writes. Writes still cached in guest RAM are lost, just as when copying a paused VirtualBox disk |
+| Keep each raw image on the shared drive | Preserved original = a **UTM snapshot named after the trial** inside the VM's qcow2. `disk.raw` is a working copy rebuilt from it, deleted after scoring and cross-checking | One image at a time fits on the Mac. `qemu-img` rebuilds the raw image byte-identically from the snapshot, so its SHA-256 can be re-verified at any time (`process_trial.sh regen`) |
+| `Get-FileHash` | `shasum -a 256` | macOS host |
+| Memory: `VBoxManage debugvm dumpvmcore` | **Not collected** unless a QEMU-backend method is set up and tested in the pilot | UTM has no equivalent command. Memory is supplemental, so record this as a deviation |
+| Open WebUI via `pip` on Python | Same, but with **x64 Python 3.11** (it runs under Windows 11's x64 emulation) | Several Open WebUI dependencies have no Windows-ARM64 wheels. Ollama and Chrome have native ARM64 builds |
+
+## Host capacity (16 GB RAM, ~790 GB free)
+- Run **one VM at a time**: 8 GB RAM, 6 vCPU. Close other heavy apps. Llama 3.2 3B runs on the CPU in the VM (no GPU passthrough), so OL replies are slow. That is fine, because timing is not measured.
+- A 60 GB raw image is sparse on APFS: it uses only the space Windows has written (estimate 20-35 GB, to be confirmed in the pilot), but hashing and scanning still read all 60 GB.
+- Only **one** `disk.raw` exists at a time. Each trial's original is a snapshot inside the VM disk, which only grows by the blocks that trial changed. `scripts/process_trial.sh` needs at least 80 GB free before converting.
+- At the end, copy both VM bundles (`CG-base.utm`, `OL-base.utm`, holding all trial snapshots) to the shared drive and record their SHA-256 in `logs/hashes.csv`.
+
+### Pilot checks for the snapshot workflow (once, before trial 1)
+- [ ] After `process_trial.sh acquire` on the pilot, `qemu-img snapshot -U -l <disk>.qcow2` lists the trial's snapshot (the script stops if UTM made something else).
+- [ ] Restore baseline, boot and shut down the VM, then run `process_trial.sh regen <pilot ID>`: it must print `OK`. This shows that restoring baseline and running later trials leave the earlier snapshot unchanged.
+- [ ] Note the real size of `disk.raw` (`du -h`) and how much the qcow2 grew per trial.
+
+## One-time setup (both VMs)
+- [ ] Get the official **Windows 11 ARM64 ISO** from Microsoft (microsoft.com/software-download/windows11arm64). Record the ISO's file name and SHA-256 in `logs/deviations.md`.
+- [ ] UTM → Create a New Virtual Machine → **Virtualize** → **Windows**. Tick "Install Windows 10 or higher" and "Install drivers and SPICE tools". Select the ISO. RAM 8192 MB, 6 CPU cores, disk **60 GB**. Name the VMs `CG-base` and `OL-base`.
+- [ ] VM settings before first boot: **Sharing → Directory Share Mode: None** (no WebDAV share). Network: **Shared Network** (the host is reachable at `192.168.64.1`). Keep Clipboard Sharing **on** (needed for pasting prompts and copying replies).
+- [ ] Install Windows with a local account (Windows 11 Pro: "Sign-in options → Domain join instead" / `oobe\bypassnro` if setup forces a Microsoft account). Install the SPICE guest tools from the drive UTM mounts.
+- [ ] **BitLocker / device encryption OFF**: Settings → Privacy & security → Device encryption → Off, and check with `manage-bde -status` (should say "Fully Decrypted").
+- [ ] Turn off Windows Search indexing (`services.msc` → Windows Search → Disabled) and OneDrive (uninstall it, or unlink it and stop it starting automatically).
+- [ ] Turn off **Offline Files** (Control Panel → Sync Center → Manage offline files → Disable) so Windows never caches files from the SMB share. Reboot.
+- [ ] Install Chrome (ARM64), signed out of Chrome sync, default settings. Record the version (`chrome://version`).
+- [ ] **CG VM:** log into the dedicated ChatGPT test account in Chrome. Settings → Data controls: memory off, record the "Improve the model" setting.
+- [ ] **OL VM:** install Ollama for Windows (it ships native ARM64) and run `ollama pull llama3.2:3b`. Install **Python 3.11 x64** from python.org, then in a new terminal:
+  `py -3.11 -m pip install open-webui`, then `setx DATA_DIR C:\OpenWebUI\data`. Open a new terminal, run `open-webui serve`, open `http://localhost:8080` in Chrome and create the admin account. Record the Ollama and Open WebUI versions. Decide in the pilot how `open-webui serve` is started for each trial (manually, the same way every time) and write it here: ______
+- [ ] Map the share once to check it works: in File Explorer open `\\192.168.64.1\trial`, sign in as `trialshare`, tick "Remember my credentials". Opening a file should work and saving to it should fail (read-only).
+- [ ] Shut Windows down normally, then take the snapshot on the host:
+  `utmctl snapshot create CG-base --name baseline` (and the same for `OL-base`). Every trial starts from it.
+
+### Host-side read-only share (once, on the Mac)
+- [ ] Create a staging folder outside the repo and outside the UTM library, for example `~/trial-share/`. It holds only the current trial's two upload files.
+- [ ] System Settings → Users & Groups: add a **Sharing Only** user `trialshare` (you choose its password, never commit it).
+- [ ] System Settings → General → Sharing → File Sharing → on. Add `~/trial-share`, give `trialshare` **Read Only**, and set **Everyone** to No Access. Under Options, turn on SMB for `trialshare`.
+
+## Per trial: `<ID>` = e.g. `OL-C2-R3`, `<VM>` = `CG-base` or `OL-base`
+**Operator:** ______ **Cross-checker:** ______ **Date:** ______
+
+All host commands are run from the repo folder on the Mac.
+
+### 1. Generate data
+- [ ] Restore the baseline (VM stopped): `utmctl snapshot restore <VM> --snapshot baseline`. Record start time: ______
+- [ ] Stage the upload files and check their hashes against `ground_truth.csv`:
+  ```bash
+  rm -f ~/trial-share/*
+  cp trial_materials/<ID>/memo_<ID>.txt trial_materials/<ID>/table_<ID>.csv ~/trial-share/
+  shasum -a 256 ~/trial-share/*
+  grep <ID> trial_materials/ground_truth.csv
+  ```
+- [ ] Open `trial_materials/<ID>/prompts.txt` **on the Mac**. Start the VM: `utmctl start <VM>`.
+- [ ] Open Chrome and start a new chat (OL: start `open-webui serve` as decided in the pilot, model `llama3.2:3b`).
+- [ ] Paste prompts 1-6 from the Mac (shared clipboard), one at a time, waiting for each reply.
+- [ ] After each reply, click the reply's **copy** button and paste it on the **Mac** into `logs/reply_log.csv`, in the `verbatim_text` cell for that trial and item, with the time. Write `yes`/`no` in `reply_contains_marker`.
+- [ ] In the same chat, upload `memo_<ID>.txt` and then `table_<ID>.csv` **directly from `\\192.168.64.1\trial`** in Chrome's file picker, each with the message "Summarize this file." (The replies to uploads are not scored.) Never save them to the VM disk, so any copy found must have been made by Chrome or the application.
+- [ ] From now until the VM is stopped, **copy nothing on the Mac**. UTM's clipboard sharing would send it into the VM. (Clipboard sharing in UTM can only be changed while the VM is off, so it stays on.)
+
+### 2. Apply the condition. Tick only your condition's steps.
+- [ ] **C0** Do nothing more. Leave the chat and uploads intact.
+- [ ] **C1** Delete the chat from the sidebar (… → Delete → Confirm).
+      CG: if Settings → Data controls lists uploaded files, delete them there too.
+      OL: also delete both files wherever Open WebUI lists them (Workspace → Knowledge/Files, if present).
+      Write down exactly what the UI offered: ______
+- [ ] **C2** C1, then in Chrome go to `chrome://settings/clearBrowserData` → Advanced → **All time**, tick Browsing history, Cookies and other site data, and Cached images and files, then Clear data. Close Chrome.
+- [ ] **C3** C2, then restart Windows (Start → Power → Restart). Log in, **do not open Chrome**.
+- [ ] Record the time of the final action: ______
+
+### 3. Acquire
+- [ ] Wait exactly **10 minutes**.
+- [ ] Pause, then power off from the host (no guest shutdown). Record the pause time: ______
+  ```bash
+  utmctl suspend <VM>
+  utmctl stop <VM> --force
+  utmctl status <VM>        # must say stopped
+  ```
+- [ ] Preserve, convert and hash:
+  ```bash
+  scripts/process_trial.sh acquire <ID> <operator>
+  ```
+  This snapshots the stopped VM as `<ID>` (the preserved original), converts that snapshot to `evidence/<ID>/disk.raw` and appends its SHA-256 to `logs/hashes.csv`. It finds the disk in `~/Library/Containers/com.utmapp.UTM/Data/Documents/<VM>.utm/Data/`. If the script can't find it, set `DISK=<path to .qcow2>`.
+- [ ] Memory: not collected on UTM (see "Platform differences"), unless the pilot settled on a tested method.
+- [ ] Restore "baseline" for the next trial (`utmctl snapshot restore <VM> --snapshot baseline`). Never delete or overwrite a trial snapshot.
+- [ ] **CG only, after imaging:** delete the trial's chat from the ChatGPT account if it is still there (C0 trials), so later trials start with the same empty sidebar. Do this from a VM restored to baseline, then restore baseline again. Log it in `logs/deviations.md` the first time.
+
+### 4. Analyze a working copy
+- [ ] `evidence/<ID>/disk.raw` is the working copy: the original is the snapshot, which analysis never touches. Mount or open it read-only.
+- [ ] Autopsy has no macOS build that handles this well. Open `disk.raw` in Autopsy on a Windows machine that is **not** a test VM (or in a separate analysis VM that has never run a trial), and export into `evidence/<ID>/export/` the same sources as in `docs/run_sheet.md` step 4 (Open WebUI DB/uploads/vector_db, Ollama, Chrome profile, pagefile/hiberfil/swapfile, deleted files and unallocated space).
+- [ ] Decode the Chrome cache and LevelDB into `export/decoded/` (ChromeCacheView or `ccl_chromium_reader`), as in the VirtualBox sheet.
+- [ ] Score the trial on the Mac:
+  ```bash
+  python3 -m pip install pyahocorasick
+  python3 scripts/score_evidence.py --trial <ID> --evidence evidence/<ID>
+  ```
+- [ ] The cross-checker re-runs the command and opens at least two of the hits in `analysis/hits/<ID>.csv` in a hex view (Autopsy, or `xxd -s <offset> -l 256 evidence/<ID>/disk.raw` for hits in the image). If the cross-check happens later, rebuild the image first with `scripts/process_trial.sh regen <ID>`, which also re-verifies the hash.
+- [ ] Commit `analysis/item_scores.csv`, `analysis/hits/<ID>.csv`, `logs/reply_log.csv` and `logs/hashes.csv`. **Never commit `evidence/` or `evidence-mem/`.**
+- [ ] Free the space: `scripts/process_trial.sh release <ID>`. It re-hashes `disk.raw`, and deletes it only if the hash matches and the trial has been scored. The snapshot and `export/` stay.
+
+## When all trials are scored
+`python3 scripts/summarize_results.py` writes `analysis/results_tables.md`, `analysis/cell_summary.csv` and `analysis/recovery_chart.png` for the paper.
