@@ -29,7 +29,9 @@ ap.add_argument("item", choices=[f"reply{i}" for i in range(1, 7)])
 ap.add_argument("--force", action="store_true", help="overwrite a row that is already filled")
 a = ap.parse_args()
 
-text = subprocess.run(["pbpaste"], capture_output=True, text=True, check=True).stdout
+import os
+env = dict(os.environ, LANG="en_US.UTF-8", LC_ALL="en_US.UTF-8")  # pbpaste emits UTF-8 only under a UTF-8 locale
+text = subprocess.run(["pbpaste"], capture_output=True, check=True, env=env).stdout.decode("utf-8")
 if not text.strip():
     sys.exit("clipboard is empty: click the reply's copy button in the VM first")
 

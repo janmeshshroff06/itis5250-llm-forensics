@@ -22,3 +22,18 @@ One block per trial: who ran it, times, what the UI offered, anything unusual. T
 - **Scoring 2 (raw + exports): 14/14 complete (100%).** Prompts/replies: disk.raw + export/webui.db; files: export/uploads. Hit counts: disk.raw 433, webui.db 89, chroma.sqlite3 24, uploads 7.
 - disk.raw kept until the cross-check (rebuild any time with scripts/process_trial.sh regen OL-C0-R1).
 
+## OL-C0-R2
+- Operator: Claude (Janmesh supervising). Cross-checker: ______
+- Disc attached: OL-C0-R2.iso (SHA-256 cfb61ae4...)
+- Start (baseline restored, VM started): 2026-11-29 16:18:33
+- After boot, Windows opened its "Get Started" app (not seen in OL-C0-R1); closed it. Chrome "default PDF viewer" banner dismissed. Open WebUI tile, no sign-in, new chat, llama3.2:3b.
+- Prompts 1-6 sent 16:22-16:32. reply_contains_marker: r1 yes, r2 yes (reply is ONLY the marker "PRM-A6D7B65532", which also occurs inside prompt 2), r3 no (refusal "I can't help with that request."), r4 no (refusal "I can’t help you with that.", typographic apostrophe U+2019), r5 yes, r6 yes. Same prompts as OL-C0-R1 but different refusals: the model is not deterministic across trials.
+- scripts/log_reply.py now forces a UTF-8 locale for pbpaste (stored text was already correct).
+- Uploads from E: (trial disc): memo_OL-C0-R2.txt (148 B), table_OL-C0-R2.csv (80 B), each with "Summarize this file." (replies not scored).
+- Condition C0: no further action. Final action: 2026-11-29 16:37:52
+- 10-minute wait ended; VM paused and powered off from host (no guest shutdown): 2026-11-29 16:48:05
+- Acquired: UTM snapshot OL-C0-R2 (qcow2 tag 23D36780), disk.raw SHA-256 69b15f99... (logs/hashes.csv), 139 s, 27 GB on disk. Baseline restored; trial disc cleared (CD/DVD (empty)) at 17:01:18.
+- Export (scripts/export_artifacts.sh, Sleuth Kit): 16 files incl. uploads, webui.db/-wal/-shm, vector_db, swapfile.sys, pagefile.sys (2.0 GB); both uploads match ground_truth SHA-256. Took 625 s (script since sped up: path filter before per-entry processing).
+- **Score: 14/14 complete (100%).** Prompts/replies: disk.raw + export webui.db-WAL (in OL-C0-R1 they were in webui.db: the chat had not been checkpointed out of the WAL yet in this trial). Files: export/uploads.
+- disk.raw kept until the cross-check.
+
