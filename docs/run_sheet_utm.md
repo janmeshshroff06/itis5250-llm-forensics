@@ -9,7 +9,7 @@ Anything else you do differently goes in `logs/deviations.md` with the trial ID.
 | VirtualBox sheet | UTM version | Why |
 |---|---|---|
 | Windows 11 x64 | **Windows 11 ARM64** (QEMU backend; Apple Virtualization cannot run Windows) | Apple Silicon only runs ARM guests at full speed |
-| `\\VBOXSVR\trial` shared folder | **Read-only SMB share from macOS** (`\\192.168.64.1\trial`) | UTM's Windows folder sharing uses SPICE WebDAV, and the Windows WebDAV client caches opened files on the guest disk (`TfsStore`). That would put the upload originals on the imaged disk |
+| `\\VBOXSVR\trial` shared folder | **Read-only trial disc**: a per-trial ISO (`scripts/make_trial_iso.sh`) with only that trial's two files, attached to the VM's CD/DVD drive; Chrome uploads straight from the CD drive | UTM's folder sharing uses SPICE WebDAV, whose Windows client caches opened files on the guest disk (`TfsStore`). An SMB share needed a separate macOS user (not set up). A CD is read-only, needs no credentials, and the ISO file is never part of the converted disk image |
 | VirtualBox pause, copy `.vdi` | `utmctl suspend` (pause), then `utmctl stop --force` (host-side power off, no guest shutdown), then `qemu-img convert -O raw` | Reading a qcow2 while QEMU still has it open can give an inconsistent image. Force stop flushes QEMU's host-side caches without the guest doing any shutdown writes. Writes still cached in guest RAM are lost, just as when copying a paused VirtualBox disk |
 | Keep each raw image on the shared drive | Preserved original = a **UTM snapshot named after the trial** inside the VM's qcow2. `disk.raw` is a working copy rebuilt from it, deleted after scoring and cross-checking | One image at a time fits on the Mac. `qemu-img` rebuilds the raw image byte-identically from the snapshot, so its SHA-256 can be re-verified at any time (`process_trial.sh regen`) |
 | `Get-FileHash` | `shasum -a 256` | macOS host |
@@ -50,14 +50,12 @@ Pipeline pilots use the IDs `PILOT-OL` / `PILOT-CG` (no trial material; the scri
 - [ ] **CG VM:** log into the dedicated ChatGPT test account in Chrome. Settings → Data controls: memory off, record the "Improve the model" setting.
 - [ ] **OL VM:** install Ollama for Windows (it ships native ARM64) and run `ollama pull llama3.2:3b`. Install **Python 3.11 x64** from python.org, then in a new terminal:
   `py -3.11 -m pip install open-webui`, then `setx DATA_DIR C:\OpenWebUI\data`. Open a new terminal, run `open-webui serve`, open `http://localhost:8080` in Chrome and create the admin account. Record the Ollama and Open WebUI versions. Decide in the pilot how `open-webui serve` is started for each trial (manually, the same way every time) and write it here: ______
-- [ ] Map the share once to check it works: in File Explorer open `\\192.168.64.1\trial`, sign in as `trialshare`, tick "Remember my credentials". Opening a file should work and saving to it should fail (read-only).
 - [ ] Shut Windows down normally, then take the snapshot on the host:
   `utmctl snapshot create CG-base --name baseline` (and the same for `OL-base`). Every trial starts from it.
 
-### Host-side read-only share (once, on the Mac)
-- [ ] Create a staging folder outside the repo and outside the UTM library, for example `~/trial-share/`. It holds only the current trial's two upload files.
-- [ ] System Settings → Users & Groups: add a **Sharing Only** user `trialshare` (you choose its password, never commit it).
-- [ ] System Settings → General → Sharing → File Sharing → on. Add `~/trial-share`, give `trialshare` **Read Only**, and set **Everyone** to No Access. Under Options, turn on SMB for `trialshare`.
+### Trial discs (instead of a network share)
+- [x] Each VM's first CD/DVD drive is empty after the Windows ISO was ejected. Before a trial, its trial disc is attached there; after the trial it is cleared again.
+- [x] `scripts/make_trial_iso.sh <ID>` checks both files against `ground_truth.csv`, packs them into `~/itis5250-vms/trial-iso/<ID>.iso` (outside the repo and the VM disks), mounts the ISO read-only and re-checks both hashes, then prints the ISO's SHA-256.
 
 ## Per trial: `<ID>` = e.g. `OL-C2-R3`, `<VM>` = `CG-base` or `OL-base`
 **Operator:** ______ **Cross-checker:** ______ **Date:** ______
@@ -66,18 +64,16 @@ All host commands are run from the repo folder on the Mac.
 
 ### 1. Generate data
 - [ ] Restore the baseline (VM stopped): `utmctl snapshot restore <VM> --snapshot baseline`. Record start time: ______
-- [ ] Stage the upload files and check their hashes against `ground_truth.csv`:
+- [ ] Build and verify the trial disc, and record the ISO's SHA-256 in `logs/hashes.csv` (file `trial disc <ID>.iso`):
   ```bash
-  rm -f ~/trial-share/*
-  cp trial_materials/<ID>/memo_<ID>.txt trial_materials/<ID>/table_<ID>.csv ~/trial-share/
-  shasum -a 256 ~/trial-share/*
-  grep <ID> trial_materials/ground_truth.csv
+  scripts/make_trial_iso.sh <ID>
   ```
+- [ ] Attach it while the VM is stopped: UTM → select `<VM>` → first CD/DVD (empty) → **Browse…** → `~/itis5250-vms/trial-iso/<ID>.iso`. Check the row now shows `<ID>.iso` and **no other trial's disc**.
 - [ ] Open `trial_materials/<ID>/prompts.txt` **on the Mac**. Start the VM: `utmctl start <VM>`.
 - [ ] Open Chrome and start a new chat (OL: start `open-webui serve` as decided in the pilot, model `llama3.2:3b`).
 - [ ] Paste prompts 1-6 from the Mac (shared clipboard), one at a time, waiting for each reply.
 - [ ] After each reply, click the reply's **copy** button and paste it on the **Mac** into `logs/reply_log.csv`, in the `verbatim_text` cell for that trial and item, with the time. Write `yes`/`no` in `reply_contains_marker`.
-- [ ] In the same chat, upload `memo_<ID>.txt` and then `table_<ID>.csv` **directly from `\\192.168.64.1\trial`** in Chrome's file picker, each with the message "Summarize this file." (The replies to uploads are not scored.) Never save them to the VM disk, so any copy found must have been made by Chrome or the application.
+- [ ] In the same chat, upload `memo_<ID>.txt` and then `table_<ID>.csv` **directly from the CD drive (volume `TRIAL`)** in Chrome's file picker, each with the message "Summarize this file." (The replies to uploads are not scored.) Never save them to the VM disk, so any copy found must have been made by Chrome or the application.
 - [ ] From now until the VM is stopped, **copy nothing on the Mac**. UTM's clipboard sharing would send it into the VM. (Clipboard sharing in UTM can only be changed while the VM is off, so it stays on.)
 
 ### 2. Apply the condition. Tick only your condition's steps.
@@ -105,6 +101,7 @@ All host commands are run from the repo folder on the Mac.
   This snapshots the stopped VM as `<ID>` (the preserved original), converts that snapshot to `evidence/<ID>/disk.raw` and appends its SHA-256 to `logs/hashes.csv`. It finds the disk in `~/itis5250-vms/<VM>.utm/Data/`. If the script can't find it, set `DISK=<path to .qcow2>`.
 - [ ] Memory: not collected on UTM (see "Platform differences"), unless the pilot settled on a tested method.
 - [ ] Restore "baseline" for the next trial (`utmctl snapshot restore <VM> --snapshot baseline`). Never delete or overwrite a trial snapshot.
+- [ ] Clear the trial disc: UTM → `<VM>` → first CD/DVD → **Clear** (it must show `(empty)`). Keep the ISO in `~/itis5250-vms/trial-iso/` as a record; never attach it to another trial.
 - [ ] **CG only, after imaging:** delete the trial's chat from the ChatGPT account if it is still there (C0 trials), so later trials start with the same empty sidebar. Do this from a VM restored to baseline, then restore baseline again. Log it in `logs/deviations.md` the first time.
 
 ### 4. Analyze a working copy
