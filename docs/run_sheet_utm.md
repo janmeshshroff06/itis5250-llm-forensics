@@ -107,6 +107,14 @@ All host commands are run from the repo folder on the Mac.
 ### 4. Analyze a working copy
 - [ ] `evidence/<ID>/disk.raw` is the working copy: the original is the snapshot, which analysis never touches. Mount or open it read-only.
 - [ ] Autopsy has no macOS build that handles this well. Open `disk.raw` in Autopsy on a Windows machine that is **not** a test VM (or in a separate analysis VM that has never run a trial), and export into `evidence/<ID>/export/` the same sources as in `docs/run_sheet.md` step 4 (Open WebUI DB/uploads/vector_db, Ollama, Chrome profile, pagefile/hiberfil/swapfile, deleted files and unallocated space).
+- [ ] **On the Mac (no Windows needed): export with The Sleuth Kit** (`brew install sleuthkit`; Autopsy's engine). Small uploads are MFT-resident, so a raw scan alone does not find them as whole files (seen in OL-C0-R1).
+  ```bash
+  I=evidence/<ID>/disk.raw; E=evidence/<ID>/export; mkdir -p $E/uploads $E/vector_db
+  mmls $I                                   # the large "Basic data partition" start = O (444416 on these VMs)
+  fls -o 444416 -r $I | grep -E 'OpenWebUI|User Data/Default/(History|Cache|Local Storage|IndexedDB|Session Storage)'
+  icat -o 444416 $I <inode> > $E/<name>     # one per file; check uploads with shasum -a 256
+  ```
+  OL: `C:\OpenWebUI\data\uploads\*`, `webui.db`, `webui.db-wal`, `webui.db-shm`, `vector_db\` (chroma.sqlite3 + collections), `C:\tmp\`. CG: Chrome `Default\` History, Cache_Data, Local Storage, IndexedDB, Session Storage, Service Worker. Both: pagefile.sys, swapfile.sys.
 - [ ] Decode the Chrome cache and LevelDB into `export/decoded/` (ChromeCacheView or `ccl_chromium_reader`), as in the VirtualBox sheet.
 - [ ] Score the trial on the Mac:
   ```bash

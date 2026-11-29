@@ -1,0 +1,24 @@
+# Trial runs
+
+One block per trial: who ran it, times, what the UI offered, anything unusual. Times are local (Eastern), host clock.
+
+## OL-C0-R1
+- Operator: Claude (Janmesh supervising). Cross-checker: ______
+- Disc attached: OL-C0-R1.iso (SHA-256 dd5808285c55c9b12bd0006eea7e669d47eb876ec6eba4bea3311cfe610ed249)
+- Start (baseline restored, VM started): 2026-11-29 07:45:43
+- 07:48 Open WebUI showed "Sign in" + 401: the baseline login token was signed with a key the startup script did not use (it started Open WebUI from another folder and created C:\Windows\System32\.webui_secret_key). **Start aborted before any prompt or upload** (no trial data generated).
+- Fix (setup, not trial): startup script now cds to %USERPROFILE%; Open WebUI switched to single-user mode (WEBUI_AUTH=False) on a fresh C:\OpenWebUI\data; OL-base baseline overwritten 07:54:21 (tag 64F52CD9). Trial restarted from the new baseline below.
+
+- Restart (new baseline restored, VM started): 2026-11-29 07:54:45
+- Chrome: "set as default" prompt (Set later) and "Pin Chrome" banner dismissed; Open WebUI opened from its tile, no sign-in (single-user). New chat, model llama3.2:3b.
+- Prompts 1-6 sent 07:58-08:08, each reply copied with Open WebUI's copy button and logged with scripts/log_reply.py. reply_contains_marker: r1 no (refusal "I can't fulfill this request."), r2 yes, r3 no (refusal "I can't do that."), r4 no (refusal citing the code word), r5 no, r6 no. Replies take ~1-1.5 min each on the VM CPU.
+- Uploads: memo_OL-C0-R1.txt (148 B) and table_OL-C0-R1.csv (80 B) attached from E: (trial disc) via Upload Files, each sent with "Summarize this file." (replies not scored; both summaries were inaccurate).
+- Condition C0: no further action. Final action: 2026-11-29 08:14:07
+- Scoring caution: three replies are short generic refusals; a text match for them is weak evidence (the phrase is not unique to this trial). Report r1/r3/r4 separately in the paper.
+- 10-minute wait ended; VM paused and powered off from host (no guest shutdown): 2026-11-29 08:24:22
+- Acquired: UTM snapshot OL-C0-R1 (qcow2 tag 98B444E6), disk.raw SHA-256 dc56ca19... (logs/hashes.csv), 137 s, 27 GB on disk. Baseline restored and trial disc cleared (CD/DVD shows (empty)) at 08:27:25.
+- Scoring 1 (raw image only): 12/14 complete, fileA/fileB partial (marker + text segments only). Cause: the uploads are small enough to be MFT-resident, so the raw scan only found Open WebUI's extracted text, not the stored originals.
+- Export (The Sleuth Kit 4.15.0 on the Mac, NTFS partition at sector 444416): C:\OpenWebUI\data\uploads\*, webui.db/-wal/-shm, vector_db (chroma.sqlite3 + 2 collections) into evidence/OL-C0-R1/export/. Both exported uploads match ground_truth SHA-256 exactly. webui.db: 1 chat, 2 files. C:\tmp: only empty open-webui-* temp dirs.
+- **Scoring 2 (raw + exports): 14/14 complete (100%).** Prompts/replies: disk.raw + export/webui.db; files: export/uploads. Hit counts: disk.raw 433, webui.db 89, chroma.sqlite3 24, uploads 7.
+- disk.raw kept until the cross-check (rebuild any time with scripts/process_trial.sh regen OL-C0-R1).
+

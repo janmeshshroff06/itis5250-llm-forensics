@@ -34,10 +34,16 @@ New-Item -ItemType Directory -Force 'C:\tmp' | Out-Null
 '=== Same start-up every trial: one Startup script for Ollama + Open WebUI ==='
 $s = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Startup"
 Remove-Item "$s\Ollama.lnk" -ErrorAction SilentlyContinue   # tray app shows a welcome window
+# cd: Open WebUI keeps its token-signing key (.webui_secret_key) in the folder it
+#     starts from; without a fixed folder each start made a new key and logged out.
+# WEBUI_AUTH=False: single-user mode, no sign-in at all (only allowed on a fresh
+#     data folder, i.e. before any account exists).
 Set-Content "$s\itis5250-ol-stack.cmd" -Encoding ASCII -Value @'
 @echo off
+cd /d "%USERPROFILE%"
 start "Ollama" /min "%LOCALAPPDATA%\Programs\Ollama\ollama.exe" serve
 set DATA_DIR=C:\OpenWebUI\data
+set WEBUI_AUTH=False
 start "Open WebUI" /min "C:\Program Files\Python311\Scripts\open-webui.exe" serve
 '@
 Get-ChildItem $s | Select-Object Name
