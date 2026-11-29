@@ -23,9 +23,14 @@ Anything else you do differently goes in `logs/deviations.md` with the trial ID.
 - At the end, copy both VM bundles (`CG-base.utm`, `OL-base.utm`, holding all trial snapshots) to the shared drive and record their SHA-256 in `logs/hashes.csv`.
 
 ### Pilot checks for the snapshot workflow (once, before trial 1)
-- [ ] After `process_trial.sh acquire` on the pilot, the trial's snapshot is listed. UTM tags the internal qcow2 snapshot with a UUID (`BackendIdentifier` in `<VM>.utm/snapshots.plist`), not the trial ID. The script looks the tag up there, checks it with `qemu-img snapshot -U -l`, and stops if either is missing. (Checked on OL-base: `baseline` → tag `09044CF7-…`, present in the qcow2.)
-- [ ] Restore baseline, boot and shut down the VM, then run `process_trial.sh regen <pilot ID>`: it must print `OK`. This shows that restoring baseline and running later trials leave the earlier snapshot unchanged.
-- [ ] Note the real size of `disk.raw` (`du -h`) and how much the qcow2 grew per trial.
+Pipeline pilots use the IDs `PILOT-OL` / `PILOT-CG` (no trial material; the script accepts them and logs their hashes like a trial).
+
+- [x] After `process_trial.sh acquire` on the pilot, the trial's snapshot is listed. UTM tags the internal qcow2 snapshot with a UUID (`BackendIdentifier` in `<VM>.utm/snapshots.plist`), not the trial ID. The script looks the tag up there, checks it with `qemu-img snapshot -U -l`, and stops if either is missing. **PILOT-OL, 2026-11-29: passed** (`PILOT-OL` → tag `8832C15F-…`).
+- [x] Restore baseline, boot the VM again, power it off, then `release` and `regen <pilot ID>`: it must print `OK`. **PILOT-OL: passed**. After a second boot from baseline wrote to the same qcow2, the rebuilt image matched the logged SHA-256 `8b419e7b…`.
+- [x] Note the real size of `disk.raw` and the qcow2 growth. **PILOT-OL**: `disk.raw` 64.4 GB virtual, **27 GB on disk** (sparse). `acquire` (snapshot + convert + hash) **139 s**, `regen` **140 s**. qcow2 27.1 → 27.3 GiB after one extra boot with no trial data (real trials will add more).
+- [x] Contamination check: scan the pilot image for every trial's markers and upload file names (UTF-8 and UTF-16LE, 480 patterns). **PILOT-OL: 0 hits** in 64.4 GB (148 s), after a positive control found planted markers. The baseline contains no trial material.
+- [ ] Repeat the first two checks with `PILOT-CG` once CG-base has its baseline.
+- [x] Boot no longer stops at "Press any key to boot from CD": the Windows ISO is ejected (UTM → VM → CD/DVD → Clear). OL-base done; **CG-base still to do**.
 
 ## One-time setup (both VMs)
 - [ ] Get the official **Windows 11 ARM64 ISO** from Microsoft (microsoft.com/software-download/windows11arm64). Record the ISO's file name and SHA-256 in `logs/deviations.md`.
