@@ -13,10 +13,11 @@ Compares recovery of deleted conversations and uploaded files from Windows 11 di
 ## Layout
 | Folder | Contents |
 |---|---|
-| `scripts/` | `make_trial_materials.py` (fixed seed, regenerates all markers) and later analysis scripts |
+| `scripts/` | `make_trial_materials.py` (fixed seed, regenerates all markers), `score_evidence.py` (scores one trial's evidence), `summarize_results.py` (tables and chart for the paper) |
 | `trial_materials/` | Per-trial prompts and upload files, `ground_truth.csv`, `reply_log_template.csv` |
-| `docs/` | Protocol, decisions, proposal drafts |
-| `logs/` | Trial logs, image hash records (SHA-256) |
+| `docs/` | Protocol, decisions, `run_sheet.md` (per-trial checklist) |
+| `paper/` | Final paper draft (SANS format) |
+| `logs/` | `reply_log.csv`, `hashes.csv`, `deviations.md` |
 | `analysis/` | Scoring sheets, recovery-rate results |
 | `evidence/` | Local only; ignored by Git |
 
