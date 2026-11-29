@@ -29,8 +29,13 @@ Pipeline pilots use the IDs `PILOT-OL` / `PILOT-CG` (no trial material; the scri
 - [x] Restore baseline, boot the VM again, power it off, then `release` and `regen <pilot ID>`: it must print `OK`. **PILOT-OL: passed**. After a second boot from baseline wrote to the same qcow2, the rebuilt image matched the logged SHA-256 `8b419e7b…`.
 - [x] Note the real size of `disk.raw` and the qcow2 growth. **PILOT-OL**: `disk.raw` 64.4 GB virtual, **27 GB on disk** (sparse). `acquire` (snapshot + convert + hash) **139 s**, `regen` **140 s**. qcow2 27.1 → 27.3 GiB after one extra boot with no trial data (real trials will add more).
 - [x] Contamination check: scan the pilot image for every trial's markers and upload file names (UTF-8 and UTF-16LE, 480 patterns). **PILOT-OL: 0 hits** in 64.4 GB (148 s), after a positive control found planted markers. The baseline contains no trial material.
-- [ ] Repeat the first two checks with `PILOT-CG` once CG-base has its baseline.
-- [x] Boot no longer stops at "Press any key to boot from CD": the Windows ISO is ejected (UTM → VM → CD/DVD → Clear). OL-base done; **CG-base still to do**.
+- [x] Repeat with `PILOT-CG` once CG-base has its baseline. **PILOT-CG, 2026-11-29: passed**: `acquire` 134 s, `disk.raw` 21 GB on disk, marker scan 0 hits (64.4 GB, 148 s), `regen` after a second boot from baseline matched SHA-256 `e004c13e…` (136 s).
+- [x] Boot no longer stops at "Press any key to boot from CD": the Windows ISO is ejected (UTM → VM → CD/DVD → Clear) on both VMs.
+
+### Baseline facts recorded at setup (2026-11-29)
+- CG-base: ChatGPT test account (Free plan) logged in. **Memory: off** (account default). **"Improve the model for everyone": ON** (account default, left unchanged). Location: off. Chrome signed **out** (sync never on). The test Gmail was created inside CG-base; Chrome data was then deleted for all time, before the ChatGPT sign-up. Baseline taken 07:21.
+- OL-base: Open WebUI admin `trialadmin` logged in, `llama3.2:3b` selected, Ollama + Open WebUI started by `itis5250-ol-stack.cmd` at login. Baseline taken 06:20.
+- Both VMs share one MAC address (OL-base is a clone). They never run at the same time, so this has no effect.
 
 ## One-time setup (both VMs)
 - [ ] Get the official **Windows 11 ARM64 ISO** from Microsoft (microsoft.com/software-download/windows11arm64). Record the ISO's file name and SHA-256 in `logs/deviations.md`.

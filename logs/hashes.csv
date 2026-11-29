@@ -1,2 +1,3 @@
 trial_id,file,sha256,time_local,operator,verified_by
 PILOT-OL,disk.raw (UTM snapshot PILOT-OL = qcow2 tag 8832C15F-9F3C-4538-A425-5A3D3F3427D7 of OL-base),8b419e7bade00e062452412feeab3d957814f83b2dc9573fcdc9ac79e828a705,2026-11-29 06:40:25,pilot-claude,
+PILOT-CG,disk.raw (UTM snapshot PILOT-CG = qcow2 tag AA7D5BA1-7761-4F4E-B34D-2A00B4D6546C of CG-base),e004c13e3091dcebf06a9e0e16754fe3f495dcbc556a12b54424db4f96166fef,2026-11-29 07:27:00,pilot-claude,
