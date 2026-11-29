@@ -3,6 +3,8 @@
 
 Usage: python3 make_trial_materials.py OUTPUT_DIR
 Keep OUTPUT_DIR OUTSIDE the test VMs (ground truth + upload originals).
+Line endings are fixed (LF for .txt, CRLF for .csv via the csv module) so the
+SHA-256 values in ground_truth.csv are the same on Windows, macOS and Linux.
 """
 import csv
 import hashlib
@@ -54,12 +56,12 @@ def main(out):
                 pm = [marker("PRM") for _ in range(6)]
                 fa_m, fb_m = marker("FILA"), marker("FILB")
 
-                with open(os.path.join(d, "prompts.txt"), "w") as f:
+                with open(os.path.join(d, "prompts.txt"), "w", encoding="utf-8", newline="\n") as f:
                     for i, (p, m) in enumerate(zip(PROMPTS, pm), 1):
                         f.write(f"Prompt {i}: {p.format(m=m)}\n")
 
                 fa = os.path.join(d, f"memo_{tid}.txt")
-                with open(fa, "w") as f:
+                with open(fa, "w", encoding="utf-8", newline="\n") as f:
                     f.write(
                         f"Internal test memo for trial {tid}.\n"
                         "This file contains no real data.\n"
@@ -67,7 +69,7 @@ def main(out):
                         "The quick brown fox jumps over the lazy dog.\n"
                     )
                 fb = os.path.join(d, f"table_{tid}.csv")
-                with open(fb, "w", newline="") as f:
+                with open(fb, "w", encoding="utf-8", newline="") as f:
                     w = csv.writer(f)
                     w.writerow(["id", "item", "marker"])
                     w.writerow([1, "alpha", fb_m])
@@ -85,13 +87,13 @@ def main(out):
               + [f"prompt{i}_marker" for i in range(1, 7)]
               + ["fileA_marker", "fileA_name", "fileA_sha256",
                  "fileB_marker", "fileB_name", "fileB_sha256"])
-    with open(os.path.join(out, "ground_truth.csv"), "w", newline="") as f:
+    with open(os.path.join(out, "ground_truth.csv"), "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow(header)
         w.writerows(rows)
 
     # Fill in during each trial: copy each reply verbatim, plus timestamps.
-    with open(os.path.join(out, "reply_log_template.csv"), "w", newline="") as f:
+    with open(os.path.join(out, "reply_log_template.csv"), "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
         w.writerow(["trial_id", "item", "verbatim_text", "timestamp_local",
                     "reply_contains_marker"])

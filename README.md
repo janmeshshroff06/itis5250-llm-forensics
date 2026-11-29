@@ -8,7 +8,7 @@ Compares recovery of deleted conversations and uploaded files from Windows 11 di
 - C0: leave chats and uploads intact
 - C1: delete chats and uploaded files with the application's controls
 - C2: C1, then clear Chrome history, cookies/site data and cached files (all time)
-- C3: C2, then reboot Windows
+- C3: C2, then reboot Windows (do not reopen Chrome before acquisition)
 
 ## Layout
 | Folder | Contents |
@@ -25,7 +25,9 @@ Compares recovery of deleted conversations and uploaded files from Windows 11 di
 2. **Ground truth and upload originals stay outside the test VMs.** Copy only the current trial's prompts and two files in, and stage originals outside imaged disks.
 3. Analyze working copies of images, never the originals. Verify hashes after every transfer.
 4. Do not commit credentials or the ChatGPT test account data.
-5. One person runs each trial and a different person cross-checks the evidence (see the Trial Schedule sheet).
+5. Never clone or open this repo inside a test VM. It contains every trial's markers, so a copy on a VM disk would produce false recovery hits.
+6. Upload the trial files exactly as checked out. `.gitattributes` keeps their bytes fixed so they match the SHA-256 values in `ground_truth.csv`; check with `Get-FileHash` before uploading.
+7. One person runs each trial and a different person cross-checks the evidence (see the Trial Schedule sheet).
 
 ## Workflow
 - Branch per task, short pull requests, at least one teammate reviews.
