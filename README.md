@@ -10,13 +10,18 @@ Compares recovery of deleted conversations and uploaded files from Windows 11 di
 - C2: C1, then clear Chrome history, cookies/site data and cached files (all time)
 - C3: C2, then reboot Windows (do not reopen Chrome before acquisition)
 
+## Start here
+1. `docs/trial_checklist.md`: hardware needs, one-time VM setup, pilot, and the step-by-step procedure for every trial.
+2. `docs/protocol.md`: decisions the team must mark Agreed before formal trials.
+3. `docs/paper_draft.md`: SANS-format paper with placeholders for results.
+
 ## Layout
 | Folder | Contents |
 |---|---|
-| `scripts/` | `make_trial_materials.py` (fixed seed, regenerates all markers) and later analysis scripts |
+| `scripts/` | `make_trial_materials.py` (fixed seed, regenerates all markers); `collect_system_info.ps1` (versions for the Preparation section); `hash_evidence.ps1` (SHA-256 + evidence register, verifies working copies); `score_recovery.py` (marker search and recovery scoring, `scan` and `summarize`) |
 | `trial_materials/` | Per-trial prompts and upload files, `ground_truth.csv`, `reply_log_template.csv` |
-| `docs/` | Protocol, decisions, proposal drafts |
-| `logs/` | Trial logs, image hash records (SHA-256) |
+| `docs/` | Protocol, trial checklist, paper draft |
+| `logs/` | `trial_log_template.csv`, `deviations.md`, and (created during trials) `reply_log.csv`, `evidence_register.csv`, `system_info_*.txt`, `screenshots/` |
 | `analysis/` | Scoring sheets, recovery-rate results |
 | `evidence/` | Local only; ignored by Git |
 

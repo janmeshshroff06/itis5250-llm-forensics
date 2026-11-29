@@ -1,0 +1,1 @@
+trial_id,environment,condition,rep,operator,vm_name,chrome_version,app_version,start_time,prompts_done_time,upload_time,condition_actions,final_action_time,pause_time,memory_captured,image_file,image_sha256,working_copy_sha256,hash_match,cross_check_by,notes
