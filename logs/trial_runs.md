@@ -257,3 +257,20 @@ One block per trial: who ran it, times, what the UI offered, anything unusual. T
 - Export: 1089 files (2 deleted entries). Scoring 549 s.
 - **Score: strict 6/14 (43%), normalized 12/14 (86%), 8 partial, 0 absent** - same as CG-C1-R1/R2. All prompts and (normalized) replies still in IndexedDB 000004.log after the in-app deletion; prompt1 also in History and Sessions. fileA/fileB partial.
 - disk.raw kept until the cross-check.
+
+## CG-C2-R1
+- Operator: Claude (Janmesh supervising). Cross-checker: ______
+- Disc attached: CG-C2-R1.iso (SHA-256 fb004874...)
+- Start (baseline restored, VM started): 2026-11-30 12:32:19
+- No Windows "Get Started" window. UTM Window -> Fill; Chrome PDF-viewer banner dismissed. chatgpt.com: logged in (itis, Free), Recents "No chats". New chat, default model (titled "Explain Hash Functions").
+- Prompts 1-6 sent 12:35-12:40. reply_contains_marker: all six yes. The + attach menu needed a second click for the memo upload.
+- Uploads from E: via + -> "Add photos & files": memo_CG-C2-R1.txt, table_CG-C2-R1.csv, each with "Summarize this file." Both summarized correctly; replies quote FILA-/FILB- markers.
+- **C1 part, 12:42-12:43:** same steps as the CG-C1 trials: chat "..." -> Delete with "Also delete files uploaded or created in this chat" ticked (default) -> Recents "No chats"; Library -> All empty; Settings -> Data controls has no uploaded-files list.
+- **C2 part, 12:43-12:44:** chrome://settings/clearBrowserData opened with **All time already selected** and five items ticked by default in CG-base's Chrome: Browsing history (from chatgpt.com + 2 sites), Cookies and other site data (from 17 sites), Cached images and files (31.5 MB), Download history (None), Autofill form data (Other data). **Unticked Download history and Autofill form data** to match the run sheet (first click on Autofill did not register; re-clicked and checked). Show more: Site settings, Hosted app data, Skills all unticked. Delete from this device -> "Deleted". Closed Chrome with the window X.
+- Final action (Chrome closed): 2026-11-30 12:44:37
+- 10-minute wait ended; VM paused and powered off from host (no guest shutdown): 2026-11-30 12:54:52
+- Acquired: UTM snapshot CG-C2-R1 (qcow2 tag 75660CA1), disk.raw SHA-256 f1ebaf63... (logs/hashes.csv). Baseline restored; trial disc cleared (CD/DVD (empty)) at 12:59:37. No account cleanup needed (chat deleted in-trial).
+- Export: **65 files** (vs ~1090 in C0/C1): after "Delete browsing data" the profile no longer has IndexedDB/https_chatgpt.com_0 or the History entries; fls lists no deleted entries for them. Scoring 574 s.
+- **Score: strict 6/14 (43%), normalized 12/14 (86%), 8 partial, 0 absent** - same totals as C0/C1, but the locations changed: all prompts and (normalized) replies now found **only in disk.raw** (not in any exported live file), except prompt1, which is also in a live Sessions/Session_* file. fileA/fileB partial (disk.raw only).
+- Finding: clearing Chrome data (all time) removes the live IndexedDB/History copies but the content stays recoverable from the raw image (most likely freed clusters of the deleted LevelDB/History files; offsets in analysis/hits/CG-C2-R1.csv - to be confirmed in the cross-check, e.g. with Autopsy's unallocated-space view).
+- disk.raw kept until the cross-check.

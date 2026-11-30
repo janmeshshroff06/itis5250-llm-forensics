@@ -83,6 +83,20 @@ CG-C1-R3,CG,C1,3,prompt6,prompt,complete,524,disk.raw; export/Users/trialuser/Ap
 CG-C1-R3,CG,C1,3,reply6,reply,partial,234,disk.raw; export/Users/trialuser/AppData/Local/Google/Chrome/User Data/Default/IndexedDB/https_chatgpt.com_0.indexeddb.leveldb/000004.log,,complete,disk.raw; export/Users/trialuser/AppData/Local/Google/Chrome/User Data/Default/IndexedDB/https_chatgpt.com_0.indexeddb.leveldb/000004.log
 CG-C1-R3,CG,C1,3,fileA,file,partial,64,disk.raw; export/Users/trialuser/AppData/Local/Google/Chrome/User Data/Default/IndexedDB/https_chatgpt.com_0.indexeddb.leveldb/000004.log,,partial,
 CG-C1-R3,CG,C1,3,fileB,file,partial,24,disk.raw; export/Users/trialuser/AppData/Local/Google/Chrome/User Data/Default/IndexedDB/https_chatgpt.com_0.indexeddb.leveldb/000004.log,,partial,
+CG-C2-R1,CG,C2,1,prompt1,prompt,complete,1450,disk.raw; export/Users/trialuser/AppData/Local/Google/Chrome/User Data/Default/Sessions/Session_13440533697169835,,complete,
+CG-C2-R1,CG,C2,1,reply1,reply,partial,802,disk.raw,,complete,disk.raw
+CG-C2-R1,CG,C2,1,prompt2,prompt,complete,391,disk.raw,,complete,
+CG-C2-R1,CG,C2,1,reply2,reply,partial,497,disk.raw,,complete,disk.raw
+CG-C2-R1,CG,C2,1,prompt3,prompt,complete,365,disk.raw,,complete,
+CG-C2-R1,CG,C2,1,reply3,reply,partial,645,disk.raw,,complete,disk.raw
+CG-C2-R1,CG,C2,1,prompt4,prompt,complete,326,disk.raw,,complete,
+CG-C2-R1,CG,C2,1,reply4,reply,partial,229,disk.raw,,complete,disk.raw
+CG-C2-R1,CG,C2,1,prompt5,prompt,complete,288,disk.raw,,complete,
+CG-C2-R1,CG,C2,1,reply5,reply,partial,328,disk.raw,,complete,disk.raw
+CG-C2-R1,CG,C2,1,prompt6,prompt,complete,220,disk.raw,,complete,
+CG-C2-R1,CG,C2,1,reply6,reply,partial,204,disk.raw,,complete,disk.raw
+CG-C2-R1,CG,C2,1,fileA,file,partial,25,disk.raw,,partial,
+CG-C2-R1,CG,C2,1,fileB,file,partial,12,disk.raw,,partial,
 OL-C0-R1,OL,C0,1,prompt1,prompt,complete,48,disk.raw; export/webui.db,,complete,
 OL-C0-R1,OL,C0,1,reply1,reply,complete,40,disk.raw; export/webui.db,,complete,
 OL-C0-R1,OL,C0,1,prompt2,prompt,complete,37,disk.raw; export/webui.db,,complete,
