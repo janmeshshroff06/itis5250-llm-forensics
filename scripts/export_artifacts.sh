@@ -48,7 +48,7 @@ fls -r -p -o "$OFF" "$IMG" | while IFS= read -r line; do
   dest="$OUT/$path"; [ -n "$del" ] && dest="$dest.deleted-$inode"
   mkdir -p "$(dirname "$dest")"
   icat -o "$OFF" "$IMG" "$inode" > "$dest" 2>/dev/null || true
-  printf '%s\t%s\t%s\t%s\t%s\n' "${del:+deleted}${del:-allocated}" "$inode" "$path" \
+  printf '%s\t%s\t%s\t%s\t%s\n' "$([ -n "$del" ] && echo deleted || echo allocated)" "$inode" "$path" \
     "$(wc -c < "$dest" | tr -d ' ')" "$(shasum -a 256 "$dest" | cut -d' ' -f1)" >> "$MAN"
 done
 echo "exported $(($(wc -l < "$MAN") - 1)) files into $OUT (manifest: export/MANIFEST.tsv)"

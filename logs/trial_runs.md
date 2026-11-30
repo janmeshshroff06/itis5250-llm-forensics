@@ -155,3 +155,24 @@ One block per trial: who ran it, times, what the UI offered, anything unusual. T
 - Export: 14 files in 32 s; uploads/ empty, no deleted entries for the uploads.
 - **Score: 12/14 complete (86%), 2 partial, 0 absent** (same as OL-C2-R1/R2). Prompts/replies: disk.raw + webui.db-wal. Files partial: text in vector_db/chroma.sqlite3 and webui.db-wal; originals not byte-recoverable.
 - disk.raw kept until the cross-check.
+
+## CG-C0-R1
+- Operator: Claude (Janmesh supervising). Cross-checker: ______
+- First CG trial (design now 18 trials, C0-C2).
+- Disc attached: CG-C0-R1.iso (SHA-256 5b4d8c9b...)
+- Start (baseline restored, VM started): 2026-11-30 01:17:20
+- UTM window for CG-base was wider than the screen; used UTM Window -> Fill (host-side view only). Windows "Get Started" closed; Chrome "Pin Chrome" banner dismissed. Opened chatgpt.com: still logged in as the test account (itis, Free), Recents empty. New chat (default model; "Think" not used). A "Is this conversation helpful so far?" prompt appeared and was left untouched.
+- First paste of prompt 1 used a stale VM clipboard ("chatgpt.com"); not sent; re-pasted.
+- Prompts 1-6 sent 01:20-01:25 (replies in ~10-30 s). reply_contains_marker: all six yes.
+- Uploads from E: via + -> "Add photos & files": memo_CG-C0-R1.txt, table_CG-C0-R1.csv, each with "Summarize this file." ChatGPT summarized both correctly and **quoted each file's marker in its reply** (FILA-... and FILB-...), so marker hits for fileA/fileB can also come from reply text; only full-content hits show the file itself.
+- **C0:** no deletion; chat left in place.
+- Final action (table summary received): 2026-11-30 01:28:22
+- 10-minute wait ended; VM paused and powered off from host (no guest shutdown): 2026-11-30 01:38:33
+- Acquired: UTM snapshot CG-C0-R1 (qcow2 tag 1F7AB5CC), disk.raw SHA-256 87e7dd4b... (logs/hashes.csv). Trial disc cleared (CD/DVD (empty)) at 01:41:21.
+- Account cleanup (run sheet, CG C0): baseline restored and CG-base booted at 01:41:25 with no trial disc, to delete the trial chat from the ChatGPT account.
+- Account cleanup, 01:44: chatgpt.com showed the trial chat "Explain Hash Functions" in Recents. Chat menu: Pin, Rename, Share, Lock, Move to project, Archive, Delete. Delete -> "Delete chat? This will permanently delete Explain Hash Functions. This can't be undone." with "Also delete files uploaded or created in this chat" **ticked by default** (left ticked) -> Delete chat -> Recents "No chats". VM powered off from host and baseline restored; this boot is not part of any evidence.
+- Export: 1028 files in 67 s (Chrome Default profile: History, Cache, IndexedDB, Sessions, ...; 7 deleted entries). Manifest label bug ("deleted1") fixed in scripts/export_artifacts.sh.
+- After imaging: trial disc cleared; trial chat deleted from the ChatGPT account in a separate baseline boot (see above).
+- **Score (strict rule): 6/14 complete (43%), 8 partial, 0 absent.** Prompts 1-6 complete (IndexedDB https_chatgpt.com_0 leveldb 000004.log; prompt1 also in History and Sessions). Replies 1-6 and fileA/fileB partial, all in the same IndexedDB log and disk.raw.
+- **Why replies are only partial at C0:** the IndexedDB log holds ChatGPT's search-index copy of each reply as plain text (markdown removed, line breaks collapsed to spaces), while reply_log.csv holds the copy-button markdown. Checked by hand: after collapsing whitespace and removing markdown (**, list numbers), replies 1, 2, 3, 5 and 6 are present in full in 000004.log; reply 4 (a checklist with headings) is not. The strict scorer counts these as partial. Not re-scored; decision on a normalized-text rule pending.
+- disk.raw kept until the cross-check.

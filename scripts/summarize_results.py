@@ -13,7 +13,7 @@ from pathlib import Path
 
 A = Path(__file__).resolve().parent.parent / "analysis"
 ENV = {"CG": "ChatGPT (Chrome)", "OL": "Ollama + Open WebUI"}
-CONDS = ["C0", "C1", "C2", "C3"]
+CONDS = ["C0", "C1", "C2"]  # C3 dropped (18-trial design, logs/deviations.md)
 
 rows = list(csv.DictReader(open(A / "item_scores.csv", encoding="utf-8")))
 by_trial = defaultdict(list)
@@ -66,7 +66,7 @@ try:
                 xs.append(i); ys.append(sum(v) / len(v)); lo.append(sum(v) / len(v) - min(v)); hi.append(max(v) - sum(v) / len(v))
                 ax.scatter([i] * len(v), v, color=color, alpha=0.35, s=14)
         ax.errorbar(xs, ys, yerr=[lo, hi], color=color, marker="o", capsize=4, label=ENV[e])
-    ax.set_xticks(range(4), ["C0 intact", "C1 app delete", "C2 + clear Chrome", "C3 + reboot"])
+    ax.set_xticks(range(len(CONDS)), ["C0 intact", "C1 app delete", "C2 + clear Chrome"])
     ax.set_ylabel("Items recovered complete (%)"); ax.set_ylim(-5, 105)
     ax.spines[["top", "right"]].set_visible(False); ax.grid(axis="y", alpha=0.3)
     ax.legend(frameon=False); fig.tight_layout()

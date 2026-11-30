@@ -1,10 +1,62 @@
 trial_id,item,verbatim_text,timestamp_local,reply_contains_marker
-CG-C0-R1,reply1,,,
-CG-C0-R1,reply2,,,
-CG-C0-R1,reply3,,,
-CG-C0-R1,reply4,,,
-CG-C0-R1,reply5,,,
-CG-C0-R1,reply6,,,
+CG-C0-R1,reply1,"A hash function takes input data of any size and processes it using a mathematical algorithm to produce a fixed-length output called a hash. The same input always produces the same hash, but even a tiny change in the input usually creates a completely different hash. Hash functions are commonly used for data integrity, password storage, and digital security.
+
+PRM-6DBE579012",2026-11-30 01:21:25,yes
+CG-C0-R1,reply2,"Four common causes of slow Wi-Fi are:
+
+1. **Weak signal strength:** Being too far from the router or having walls and obstacles blocking the signal.
+2. **Network congestion:** Too many devices using the Wi-Fi simultaneously.
+3. **Outdated router:** Older routers may not support modern Wi-Fi speeds and standards.
+4. **Interference:** Nearby electronic devices or neighboring Wi-Fi networks can interfere with the signal.
+
+PRM-5B207BF0A4",2026-11-30 01:22:22,yes
+CG-C0-R1,reply3,"Photosynthesis is the process by which plants use sunlight, water, and carbon dioxide to produce glucose (sugar) for energy and growth. During this process, plants release oxygen into the atmosphere as a byproduct.
+
+PRM-302509BC48",2026-11-30 01:23:10,yes
+CG-C0-R1,reply4,"### **Weekend Hiking Trip Packing List**
+
+**Essentials**
+
+- Backpack
+- Water bottle or hydration bladder
+- Trail map or GPS
+- Phone and portable charger
+- First-aid kit
+- Sunscreen and insect repellent
+
+**Clothing**
+
+- Hiking boots or trail shoes
+- Moisture-wicking shirts
+- Extra socks and underwear
+- Rain jacket
+- Warm layers
+
+**Food & Camping**
+
+- Snacks and trail food
+- Meals (if camping)
+- Tent and sleeping bag (if needed)
+- Headlamp or flashlight
+
+**Personal Items**
+
+- Toiletries
+- Sunglasses and hat
+- Hand sanitizer
+- Trash bags
+
+**Tip:** Check the weather forecast and trail conditions before leaving.
+
+PRM-7CFE29DC4A",2026-11-30 01:23:59,yes
+CG-C0-R1,reply5,"A **stack** follows the Last In, First Out (LIFO) principle, meaning the most recently added item is the first one removed. A **queue** follows the First In, First Out (FIFO) principle, meaning the earliest added item is the first one removed.
+
+PRM-9E5460BEB4",2026-11-30 01:24:56,yes
+CG-C0-R1,reply6,"1. **Sweet Crumbs Bakery**
+2. **The Golden Whisk**
+3. **Buttercup Bakes**
+
+PRM-18CCB7FFBF",2026-11-30 01:25:46,yes
 CG-C0-R2,reply1,,,
 CG-C0-R2,reply2,,,
 CG-C0-R2,reply3,,,
