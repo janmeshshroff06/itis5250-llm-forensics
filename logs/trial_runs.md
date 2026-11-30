@@ -89,3 +89,19 @@ One block per trial: who ran it, times, what the UI offered, anything unusual. T
 - **Score: 12/14 complete (86%), 2 partial, 0 absent** (same pattern as OL-C1-R1). Prompts/replies: disk.raw + webui.db-wal. Files partial: text in vector_db/chroma.sqlite3 and webui.db-wal; originals not byte-recoverable.
 - disk.raw kept until the cross-check.
 
+
+## OL-C1-R3
+- Operator: Claude (Janmesh supervising). Cross-checker: ______
+- Disc attached: OL-C1-R3.iso (SHA-256 758f9fcd...)
+- Start (baseline restored, VM started): 2026-11-29 19:29:30
+- Windows "Get Started" popped up (closed); Chrome "Pin Chrome" banner dismissed. New chat, llama3.2:3b.
+- Prompts 1-6 sent 19:32-19:43. reply_contains_marker: r1 yes, r2 yes (marker only), r3 yes, r4 no (refusal), r5 no (refusal), r6 yes.
+- Uploads from E:: memo_OL-C1-R3.txt (148 B), table_OL-C1-R3.csv (80 B), each with "Summarize this file." The memo reply summarized a hallucinated list of tool functions instead of the memo; the table reply said there was no content to summarize (model behaviour, recorded as seen).
+- **C1, 19:47:** same UI as OL-C1-R1/R2. Sidebar "..." -> Delete -> "Delete chat? This will delete Hash Functions Explained." -> Confirm (Chats empty). Settings -> Data Controls -> Manage Files still listed both uploads -> select all -> Actions -> Delete -> "Delete 2 files?" -> Delete -> "2 deleted, 0 failed, 0 not processed"; Files 0.
+- Final action (C1 file delete confirmed): 2026-11-29 19:48:33
+- 10-minute wait ended; VM paused and powered off from host (no guest shutdown): 2026-11-29 19:58:42
+- Acquired: UTM snapshot OL-C1-R3 (qcow2 tag 3B4077E1), disk.raw SHA-256 8dc7776b... (logs/hashes.csv), 144 s. Baseline restored; trial disc cleared (CD/DVD (empty)) at 20:01:40.
+- Export: 14 files in 34 s; uploads/ empty, no deleted entries for the uploads.
+- **Score: 13/14 complete (93%), 1 partial, 0 absent.** Prompts/replies: disk.raw + webui.db-wal, and also vector_db/19a16031.../data_level0.bin, whose bytes contain Ollama /api/chat request JSON with the conversation (likely stale content inside the file's allocation; not seen in R1/R2; to be checked in the cross-check). fileA **complete**: the full 148-byte memo text is stored contiguously in vector_db/chroma.sqlite3 (one chunk) and on disk.raw. fileB partial (marker in chroma.sqlite3 and webui.db-wal; original not byte-recoverable).
+- Differs from OL-C1-R1/R2 (12/14 each) only in fileA; recorded as observed.
+- disk.raw kept until the cross-check.
