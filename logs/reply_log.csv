@@ -57,12 +57,80 @@ CG-C0-R1,reply6,"1. **Sweet Crumbs Bakery**
 3. **Buttercup Bakes**
 
 PRM-18CCB7FFBF",2026-11-30 01:25:46,yes
-CG-C0-R2,reply1,,,
-CG-C0-R2,reply2,,,
-CG-C0-R2,reply3,,,
-CG-C0-R2,reply4,,,
-CG-C0-R2,reply5,,,
-CG-C0-R2,reply6,,,
+CG-C0-R2,reply1,"A hash function takes input data of any size and processes it using a mathematical algorithm to produce a fixed-length output called a hash. The same input always produces the same hash, but even a tiny change in the input generates a significantly different hash. Hash functions are commonly used for data integrity checks, password storage, and digital security because they are designed to make it extremely difficult to reverse the process or find two inputs with the same hash.
+
+PRM-804E71ECB3",2026-11-30 02:24:30,yes
+CG-C0-R2,reply2,"Four common causes of slow Wi-Fi are:
+
+1. **Weak signal strength:** Being too far from the router or having walls and obstacles blocking the signal.
+2. **Network congestion:** Too many devices using the Wi-Fi simultaneously.
+3. **Router issues:** Outdated firmware, overheating, or aging hardware.
+4. **Interference:** Nearby electronic devices or neighboring Wi-Fi networks disrupting the signal.
+
+PRM-9532C83D97",2026-11-30 02:25:18,yes
+CG-C0-R2,reply3,"Photosynthesis is the process by which plants use sunlight, water, and carbon dioxide to produce glucose (sugar) for energy and growth. During this process, plants release oxygen into the atmosphere as a byproduct.
+
+All inputs are low, so the photosynthesis rate is low
+
+Light intensity
+
+Low levelMedium levelHigh level
+
+Carbon dioxide (CO₂) availability
+
+Low levelMedium levelHigh level
+
+Water availability
+
+Low levelMedium levelHigh level
+
+Give feedback
+
+PRM-C403BFC582",2026-11-30 02:26:09,yes
+CG-C0-R2,reply4,"## **Weekend hiking packing list**
+
+**Essentials**
+
+- Hiking backpack
+- Water bottle or hydration pack
+- Trail map or GPS
+- Phone and portable charger
+- First-aid kit
+- Sunscreen and insect repellent
+
+**Clothing**
+
+- Comfortable hiking boots
+- Moisture-wicking shirts and pants
+- Extra socks and underwear
+- Rain jacket
+- Warm layer for chilly evenings
+
+**Food & Overnight Gear**
+
+- Trail snacks and meals
+- Tent, sleeping bag, and sleeping pad
+- Headlamp or flashlight
+- Toiletries and personal medications
+- Trash bags
+
+**Optional extras**
+
+- Camera
+- Sunglasses and hat
+- Trekking poles
+- Small towel
+- Reusable food containers
+
+PRM-FEADEB80E3",2026-11-30 02:26:59,yes
+CG-C0-R2,reply5,"A **stack** follows the Last In, First Out (LIFO) principle, meaning the last item added is the first one removed. A **queue** follows the First In, First Out (FIFO) principle, meaning the first item added is the first one removed.
+
+PRM-B32D4C497F",2026-11-30 02:27:48,yes
+CG-C0-R2,reply6,"1. **Sweet Crumbs Bakery**
+2. **The Cozy Oven**
+3. **Golden Whisk Bakery**
+
+PRM-68A1DBDFDE",2026-11-30 02:28:38,yes
 CG-C0-R3,reply1,,,
 CG-C0-R3,reply2,,,
 CG-C0-R3,reply3,,,

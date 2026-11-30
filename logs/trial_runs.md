@@ -177,3 +177,20 @@ One block per trial: who ran it, times, what the UI offered, anything unusual. T
 - **Why replies are only partial at C0:** the IndexedDB log holds ChatGPT's search-index copy of each reply as plain text (markdown removed, line breaks collapsed to spaces), while reply_log.csv holds the copy-button markdown. Checked by hand: after collapsing whitespace and removing markdown (**, list numbers), replies 1, 2, 3, 5 and 6 are present in full in 000004.log; reply 4 (a checklist with headings) is not. The strict scorer counts these as partial. Not re-scored; decision on a normalized-text rule pending.
 - disk.raw kept until the cross-check.
 - Re-scored 2026-11-30 02:20 with the normalized rule: strict 6/14 unchanged; **normalized 12/14** (all six replies complete in IndexedDB 000004.log; files stay partial).
+
+## CG-C0-R2
+- Operator: Claude (Janmesh supervising). Cross-checker: ______
+- Disc attached: CG-C0-R2.iso (SHA-256 dc93b2ec...)
+- Start (baseline restored, VM started): 2026-11-30 02:20:43
+- UTM Window -> Fill; Windows "Get Started" closed; Chrome banner dismissed. chatgpt.com: logged in (itis, Free), Recents "No chats" (R1 cleanup worked). New chat, default model.
+- Prompts 1-6 sent 02:24-02:28. reply_contains_marker: all six yes. Reply 3 included an interactive photosynthesis widget (sliders "Light intensity", "CO2", "Water"); the copy button's text includes the widget labels, logged verbatim as copied.
+- Uploads from E: via + -> "Add photos & files": memo_CG-C0-R2.txt, table_CG-C0-R2.csv, each with "Summarize this file." Both summarized correctly; replies quote FILA-/FILB- markers.
+- **C0:** no deletion; chat left in place.
+- Final action (table summary received): 2026-11-30 02:30:58
+- 10-minute wait ended; VM paused and powered off from host (no guest shutdown): 2026-11-30 02:41:09
+- Acquired: UTM snapshot CG-C0-R2 (qcow2 tag A263F403), disk.raw SHA-256 def33031... (logs/hashes.csv). Trial disc cleared (CD/DVD (empty)) at 02:45:50.
+- Account cleanup: baseline restored and CG-base booted at 02:45:54 with no trial disc.
+- Account cleanup, 02:49: trial chat "Explain Hash Functions" (6b0d248a-...) deleted with "Also delete files uploaded or created in this chat" ticked (default) -> Recents "No chats". VM powered off from host and baseline restored.
+- Export: 1030 files in 61 s. Scoring 534 s.
+- **Score: strict 6/14 (43%), normalized 11/14 (79%), 8 partial, 0 absent.** Prompts 1-6 complete (IndexedDB 000004.log; prompt1 also History, Sessions). Replies 1, 2, 4, 5, 6 complete when normalized. Reply 3 partial under both rules: the logged text includes the interactive widget's labels from the copy button, which the stored copy does not have. Checked by hand: reply 3's full answer text (both sentences) is in 000004.log, followed by the widget's own description ("Interactive input-output diagram ..."). fileA/fileB partial.
+- disk.raw kept until the cross-check.
