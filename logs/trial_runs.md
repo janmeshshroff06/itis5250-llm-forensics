@@ -71,3 +71,21 @@ One block per trial: who ran it, times, what the UI offered, anything unusual. T
 - Findings: (1) Open WebUI "Delete chat" leaves the full conversation in the SQLite WAL until checkpoint; (2) deleting the uploads removes the files but not the vector-store chunks of their text.
 - disk.raw kept until the cross-check.
 
+- OL-C1-R1 trial disc cleared at 18:47:04 (before OL-C1-R2).
+
+## OL-C1-R2
+- Operator: Claude (Janmesh supervising). Cross-checker: ______
+- Disc attached: OL-C1-R2.iso (SHA-256 386b5595...)
+- Start (baseline restored, VM started): 2026-11-29 18:47:22
+- Windows "Get Started" popped up (closed); Chrome PDF-viewer banner dismissed. New chat, llama3.2:3b.
+- Prompts 1-6 sent 18:50-19:01. reply_contains_marker: r1 no (refusal), r2 yes, r3 yes (refusal that ends with the marker), r4 no (refusal), r5 no (refusal), r6 yes.
+- One failed attempt to open the attach menu selected page text (Ctrl+A) and, in the Open dialog, pasted the VM clipboard's reply text into File name; nothing was opened or sent. Re-copied the path and retried.
+- Uploads from E:: memo_OL-C1-R2.txt (148 B), table_OL-C1-R2.csv (80 B), each with "Summarize this file."
+- **C1, 19:06:** same UI as OL-C1-R1. Sidebar "..." -> Delete -> "Delete chat? This will delete Hash Function Explanation." -> Confirm (Chats empty). Settings -> Data Controls -> Manage Files still listed both uploads -> select all -> Actions -> Delete -> "Delete 2 files?" -> Delete -> "2 deleted, 0 failed, 0 not processed"; Files 0.
+- Final action (C1 file delete confirmed): 2026-11-29 19:07:03
+- 10-minute wait ended; VM paused and powered off from host (no guest shutdown): 2026-11-29 19:17:13
+- Acquired: UTM snapshot OL-C1-R2 (qcow2 tag B51E1B46), disk.raw SHA-256 5175a2a7... (logs/hashes.csv), 139 s. Baseline restored; trial disc cleared (CD/DVD (empty)) at 19:20:03.
+- Export: 14 files in 34 s; uploads/ empty, no deleted entries for the uploads.
+- **Score: 12/14 complete (86%), 2 partial, 0 absent** (same pattern as OL-C1-R1). Prompts/replies: disk.raw + webui.db-wal. Files partial: text in vector_db/chroma.sqlite3 and webui.db-wal; originals not byte-recoverable.
+- disk.raw kept until the cross-check.
+
