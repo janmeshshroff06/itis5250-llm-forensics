@@ -22,11 +22,13 @@ for r in rows:
 
 trials = []
 for t, items in sorted(by_trial.items()):
+    # items scored "n/a" (e.g. an upload the app refused) are left out of the denominator
+    items = [i for i in items if i["score"] != "n/a"]
     c = sum(i["score"] == "complete" for i in items)
     cn = sum(i.get("score_normalized", i["score"]) == "complete" for i in items)
     p = sum(i["score"] == "partial" for i in items)
     kinds = {k: sum(i["score"] == "complete" for i in items if i["kind"] == k) for k in ("prompt", "reply", "file")}
-    trials.append({"trial_id": t, "environment": t[:2], "condition": t[3:5], "rep": t[-1],
+    trials.append({"trial_id": t, "environment": t[:2], "condition": t[3:5], "rep": t[-1], "items": len(items),
                    "complete": c, "partial": p, "absent": len(items) - c - p,
                    "prompts_complete": kinds["prompt"], "replies_complete": kinds["reply"], "files_complete": kinds["file"],
                    "pct_complete": round(100 * c / len(items), 1),
@@ -53,8 +55,8 @@ with open(A / "cell_summary.csv", "w", newline="", encoding="utf-8") as f:
 
 md = ["| Environment | Condition | n | Mean % complete (strict) | Range | Mean % complete (normalized) | Mean % complete or partial |", "|---|---|---|---|---|---|---|"]
 md += [f"| {c['environment']} | {c['condition']} | {c['n']} | {c['mean_pct_complete']} | {c['min']}-{c['max']} | {c['mean_pct_complete_normalized']} | {c['mean_pct_any']} |" for c in cells]
-md += ["", "| Trial | Prompts (/6) | Replies (/6) | Files (/2) | Complete strict (/14) | Complete normalized (/14) | Partial | % complete strict |", "|---|---|---|---|---|---|---|---|"]
-md += [f"| {t['trial_id']} | {t['prompts_complete']} | {t['replies_complete']} | {t['files_complete']} | {t['complete']} | {t['complete_normalized']} | {t['partial']} | {t['pct_complete']} |" for t in trials]
+md += ["", "| Trial | Items | Prompts (/6) | Replies (/6) | Files | Complete strict | Complete normalized | Partial | % complete strict |", "|---|---|---|---|---|---|---|---|---|"]
+md += [f"| {t['trial_id']} | {t['items']} | {t['prompts_complete']} | {t['replies_complete']} | {t['files_complete']} | {t['complete']} | {t['complete_normalized']} | {t['partial']} | {t['pct_complete']} |" for t in trials]
 (A / "results_tables.md").write_text("\n".join(md) + "\n", encoding="utf-8")
 
 try:

@@ -274,3 +274,21 @@ One block per trial: who ran it, times, what the UI offered, anything unusual. T
 - **Score: strict 6/14 (43%), normalized 12/14 (86%), 8 partial, 0 absent** - same totals as C0/C1, but the locations changed: all prompts and (normalized) replies now found **only in disk.raw** (not in any exported live file), except prompt1, which is also in a live Sessions/Session_* file. fileA/fileB partial (disk.raw only).
 - Finding: clearing Chrome data (all time) removes the live IndexedDB/History copies but the content stays recoverable from the raw image (most likely freed clusters of the deleted LevelDB/History files; offsets in analysis/hits/CG-C2-R1.csv - to be confirmed in the cross-check, e.g. with Autopsy's unallocated-space view).
 - disk.raw kept until the cross-check.
+
+## CG-C2-R2
+- Operator: Claude (Janmesh supervising). Cross-checker: ______
+- Disc attached: CG-C2-R2.iso (SHA-256 d13fb444...)
+- Start (baseline restored, VM started): 2026-11-30 13:10:05
+- No Windows "Get Started" window. UTM Window -> Fill; Chrome PDF-viewer banner dismissed. chatgpt.com: logged in (itis, Free), Recents "No chats". New chat, default model.
+- Prompts 1-6 sent 13:13-13:18. reply_contains_marker: all six yes.
+- Upload memo_CG-C2-R2.txt from E: + "Summarize this file." -> summarized correctly (quotes FILA- marker). **ChatGPT then showed: "You're out of attachments for now. Upgrade your plan for more, or try again tomorrow after 1:26 AM."** The Free plan's daily attachment limit was reached: 15 uploads since CG-C0-R1's memo at 01:26 (2 per trial x 7 trials + this memo); the reset time "after 1:26 AM" matches a 24-hour window starting with that first upload. table_CG-C2-R2.csv NOT uploaded.
+- 13:19:32: VM paused (utmctl suspend) with the chat open, pending a decision on how to continue. No deletion or Chrome clearing done yet.
+- 13:20:26: decision (Janmesh): finish CG-C2-R2 without the table upload. VM resumed.
+- **C1 part, 13:20:** chat "..." -> Delete with "Also delete files uploaded or created in this chat" ticked (default) -> Recents "No chats"; Library -> All empty; Settings -> Data controls has no uploaded-files list.
+- **C2 part, 13:21:** chrome://settings/clearBrowserData: same defaults as CG-C2-R1 (All time; five items ticked). Unticked Download history and Autofill form data; checked Show more (Site settings, Hosted app data, Skills unticked); Browsing history (chatgpt.com + 2 sites), Cookies and other site data (17 sites), Cached images and files (30.1 MB) deleted -> "Deleted". Closed Chrome with the window X.
+- Final action (Chrome closed): 2026-11-30 13:22:05
+- 10-minute wait ended; VM paused and powered off from host (no guest shutdown): 2026-11-30 13:32:21
+- Acquired: UTM snapshot CG-C2-R2 (qcow2 tag 89F4186D), disk.raw SHA-256 87ad7652... (logs/hashes.csv). Baseline restored; trial disc cleared (CD/DVD (empty)) at 13:37:52. No account cleanup needed (chat deleted in-trial).
+- Export: 67 files (no IndexedDB/History, as in CG-C2-R1). Scoring 574 s.
+- **Score: 6/13 strict (46%), 12/13 normalized (92%), fileB n/a.** Prompts 1-6 complete and replies 1-6 complete when normalized, all only in disk.raw (prompt1 also in a live Sessions file), same pattern as CG-C2-R1. fileA partial (disk.raw). fileB (table, never uploaded) scanned as **absent**, as expected - a useful negative check that no table marker leaked from elsewhere; set to n/a in item_scores.csv and excluded from the denominator.
+- disk.raw kept until the cross-check.

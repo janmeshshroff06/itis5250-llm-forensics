@@ -368,12 +368,39 @@ CG-C2-R1,reply6,"1. **Butter & Bloom** – Warm, charming, and inviting.
 3. **Golden Whisk** – Elegant and creative, ideal for artisan baked goods.
 
 PRM-AB3225DD21",2026-11-30 12:40:25,yes
-CG-C2-R2,reply1,,,
-CG-C2-R2,reply2,,,
-CG-C2-R2,reply3,,,
-CG-C2-R2,reply4,,,
-CG-C2-R2,reply5,,,
-CG-C2-R2,reply6,,,
+CG-C2-R2,reply1,"A hash function takes input data of any size and processes it using a mathematical algorithm to produce a fixed-length string of characters called a hash. The same input always produces the same hash, but even a tiny change in the input usually produces a very different result. Hash functions are commonly used for data integrity checks, password security, and digital signatures.
+
+PRM-87418B5C2B",2026-11-30 13:14:00,yes
+CG-C2-R2,reply2,"1. **Weak signal strength** – Being too far from the router or having walls and obstacles blocking the signal.
+2. **Network congestion** – Too many devices using the Wi-Fi network simultaneously.
+3. **Wireless interference** – Nearby electronic devices or neighboring Wi-Fi networks interfering with the signal.
+4. **Outdated router or equipment** – Older routers and devices may not support faster Wi-Fi speeds.
+
+PRM-8D034E4655",2026-11-30 13:14:51,yes
+CG-C2-R2,reply3,"Photosynthesis is the process by which plants use sunlight, water, and carbon dioxide to produce glucose (sugar) for energy and growth. During this process, plants release oxygen into the atmosphere as a byproduct.
+
+PRM-680A62C96B",2026-11-30 13:15:41,yes
+CG-C2-R2,reply4,"### **Weekend Hiking Packing List**
+
+- **Clothing:** Hiking clothes, extra socks, rain jacket, warm layers.
+- **Footwear:** Comfortable hiking boots or shoes.
+- **Essentials:** Backpack, water bottle, snacks, trail map, compass.
+- **Safety:** First-aid kit, flashlight, whistle, sunscreen, insect repellent.
+- **Personal items:** Toiletries, towel, phone, portable charger.
+- **Overnight gear:** Tent, sleeping bag, sleeping pad, if camping.
+- **Food:** Meals, trail snacks, and extra drinking water.
+
+**Tip:** Check the weather forecast and pack light!
+
+PRM-ADCA3C598F",2026-11-30 13:16:31,yes
+CG-C2-R2,reply5,"A **stack** follows the Last In, First Out (LIFO) principle, meaning the last item added is the first one removed. A **queue** follows the First In, First Out (FIFO) principle, meaning the first item added is the first one removed.
+
+PRM-59A1F03729",2026-11-30 13:17:20,yes
+CG-C2-R2,reply6,"1. **Sugar & Crumb**
+2. **The Cozy Oven**
+3. **Sweet Hearth Bakery**
+
+PRM-A1180D903B",2026-11-30 13:18:10,yes
 CG-C2-R3,reply1,,,
 CG-C2-R3,reply2,,,
 CG-C2-R3,reply3,,,
