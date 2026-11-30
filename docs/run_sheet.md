@@ -1,7 +1,7 @@
 # Run sheet (one copy per trial)
 
 Follow this exactly for every trial. Anything you do differently goes in `logs/deviations.md` with the trial ID.
-Time per trial is about 45 min (15 hands-on, 10 waiting, 20 imaging and scanning). Split the 24 trials across the three of us and run them in parallel on separate VMs.
+Time per trial is about 45 min (15 hands-on, 10 waiting, 20 imaging and scanning). Split the 18 trials (24 planned; C3 dropped) across the three of us and run them in parallel on separate VMs.
 
 ## One-time setup (both VMs)
 - [ ] Windows 11 VM, 60 GB virtual disk, **BitLocker / device encryption OFF** (otherwise the image is ciphertext and nothing is searchable).
@@ -33,7 +33,7 @@ Time per trial is about 45 min (15 hands-on, 10 waiting, 20 imaging and scanning
       OL: also delete both files wherever Open WebUI lists them (Workspace → Knowledge/Files, if present).
       Write down exactly what the UI offered: ______
 - [ ] **C2** C1, then in Chrome go to `chrome://settings/clearBrowserData` → Advanced → **All time**, tick Browsing history, Cookies and other site data, and Cached images and files, then Clear data. Close Chrome.
-- [ ] **C3** C2, then restart Windows. Log in, **do not open Chrome**.
+- [ ] **C3 (dropped 2026-11-30, not run)** C2, then restart Windows. Log in, **do not open Chrome**.
 - [ ] Record the time of the final action: ______
 
 ### 3. Acquire

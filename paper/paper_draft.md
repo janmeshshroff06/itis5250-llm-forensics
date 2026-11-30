@@ -30,7 +30,7 @@ This project measures that difference under controlled conditions.
 
 ### Experimental design
 
-We ran **24 trials**: 2 environments × 4 deletion conditions × 3 repetitions. Each trial has a unique ID, `<ENV>-<COND>-R<rep>` (for example `OL-C2-R3`).
+We ran **18 trials**: 2 environments × 3 deletion conditions × 3 repetitions. The original plan had a fourth condition (C3, a Windows reboot after C2) for 24 trials; it was dropped for time before any C3 trial was run. Each trial has a unique ID, `<ENV>-<COND>-R<rep>` (for example `OL-C2-R3`).
 
 | Environment | Code | Stack |
 |---|---|---|
@@ -42,7 +42,6 @@ We ran **24 trials**: 2 environments × 4 deletion conditions × 3 repetitions. 
 | C0 | None. Chats and uploads are left intact (positive control) |
 | C1 | Delete the chat and uploaded files using the application's own controls |
 | C2 | C1, then clear Chrome browsing history, cookies and site data, and cached images and files for "All time" |
-| C3 | C2, then reboot Windows. Chrome is not reopened before acquisition |
 
 ### Test environment
 
@@ -63,7 +62,7 @@ The full checklist is in `docs/run_sheet.md`. In summary, for each trial:
 
 1. Restore the baseline snapshot and open a new chat.
 2. Enter the six prompts, logging each reply verbatim with a timestamp. Upload both files.
-3. Apply the assigned condition (C0–C3), recording exactly what the user interface offered.
+3. Apply the assigned condition (C0–C2), recording exactly what the user interface offered.
 4. Wait a fixed **10 minutes** after the final action, so background writes (cache flushes, WAL checkpoints) settle the same way every time.
 5. **Pause** the VM (no guest shutdown, which would trigger extra writes), copy and convert the virtual disk to a raw image, and record its SHA-256 in `logs/hashes.csv`.
 6. Analyze a hash-verified working copy only.
@@ -100,11 +99,11 @@ A prompt and its reply share a marker. A marker found inside a complete prompt t
 
 **Figure 1.** Percentage of the 14 items per trial recovered complete, by condition. Dots are individual trials; bars show the range across the three repetitions.
 
-«TODO: 2–3 sentences. Did both environments recover everything at C0 (the positive control; if not, explain why)? How did recovery change from C1 to C3 in each environment?»
+«TODO: 2–3 sentences. Did both environments recover everything at C0 (the positive control; if not, explain why)? How did recovery change from C1 to C2 in each environment?»
 
 ### Where the evidence was found
 
-«TODO: from `analysis/hits/*.csv`, a table of artifact location × environment, e.g. `webui.db` live rows, `webui.db-wal`, SQLite free pages, `uploads\`, `vector_db\`, Chrome `Cache_Data`, `IndexedDB`, `Local Storage\leveldb`, `pagefile.sys`, unallocated space. Note which locations survived C1, C2 and C3.»
+«TODO: from `analysis/hits/*.csv`, a table of artifact location × environment, e.g. `webui.db` live rows, `webui.db-wal`, SQLite free pages, `uploads\`, `vector_db\`, Chrome `Cache_Data`, `IndexedDB`, `Local Storage\leveldb`, `pagefile.sys`, unallocated space. Note which locations survived C1 and C2.»
 
 ### Item types
 
@@ -124,6 +123,7 @@ A prompt and its reply share a marker. A marker found inside a complete prompt t
 - Results apply to the software versions tested. Chrome, ChatGPT's web client and Open WebUI change storage behavior between releases.
 - The 10-minute delay and the pause-before-imaging method are fixed choices. Longer real-world use would overwrite more freed space.
 - A virtual disk differs from a physical SSD, where TRIM can erase freed blocks.
+- The planned reboot condition (C3) was not run, so the study cannot say whether a restart removes or preserves the remaining artifacts (for example SQLite WAL checkpointing or pagefile contents at shutdown).
 - «TODO: deviations from `logs/deviations.md`.»
 
 ---

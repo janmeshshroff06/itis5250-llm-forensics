@@ -83,7 +83,7 @@ All host commands are run from the repo folder on the Mac.
       OL: also delete both files wherever Open WebUI lists them (Workspace → Knowledge/Files, if present).
       Write down exactly what the UI offered: ______
 - [ ] **C2** C1, then in Chrome go to `chrome://settings/clearBrowserData` → Advanced → **All time**, tick Browsing history, Cookies and other site data, and Cached images and files, then Clear data. Close Chrome.
-- [ ] **C3** C2, then restart Windows (Start → Power → Restart). Log in, **do not open Chrome**.
+- [ ] **C3 (dropped 2026-11-30, not run)** C2, then restart Windows (Start → Power → Restart). Log in, **do not open Chrome**.
 - [ ] Record the time of the final action: ______
 
 ### 3. Acquire
