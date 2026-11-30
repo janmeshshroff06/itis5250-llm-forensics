@@ -194,3 +194,20 @@ One block per trial: who ran it, times, what the UI offered, anything unusual. T
 - Export: 1030 files in 61 s. Scoring 534 s.
 - **Score: strict 6/14 (43%), normalized 11/14 (79%), 8 partial, 0 absent.** Prompts 1-6 complete (IndexedDB 000004.log; prompt1 also History, Sessions). Replies 1, 2, 4, 5, 6 complete when normalized. Reply 3 partial under both rules: the logged text includes the interactive widget's labels from the copy button, which the stored copy does not have. Checked by hand: reply 3's full answer text (both sentences) is in 000004.log, followed by the widget's own description ("Interactive input-output diagram ..."). fileA/fileB partial.
 - disk.raw kept until the cross-check.
+
+## CG-C0-R3
+- Operator: Claude (Janmesh supervising). Cross-checker: ______
+- Disc attached: CG-C0-R3.iso (SHA-256 f6feb683...)
+- Start (baseline restored, VM started): 2026-11-30 02:55:35
+- UTM Window -> Fill; "Get Started" closed; Chrome PDF-viewer banner dismissed. chatgpt.com: logged in (itis, Free), Recents "No chats" (R2 cleanup worked). New chat, default model.
+- Prompts 1-6 sent 02:59-03:03. reply_contains_marker: all six yes. Reply 3 again included the interactive photosynthesis widget; copied text includes its labels (logged verbatim).
+- Uploads from E: via + -> "Add photos & files": memo_CG-C0-R3.txt, table_CG-C0-R3.csv, each with "Summarize this file." Both summarized correctly; replies quote FILA-/FILB- markers.
+- **C0:** no deletion; chat left in place.
+- Final action (table summary received): 2026-11-30 03:05:55
+- 10-minute wait ended; VM paused and powered off from host (no guest shutdown): 2026-11-30 03:16:07
+- Acquired: UTM snapshot CG-C0-R3 (qcow2 tag A182E12E), disk.raw SHA-256 c5d681fc... (logs/hashes.csv). Trial disc cleared (CD/DVD (empty)) at 03:18:46.
+- Account cleanup: baseline restored and CG-base booted at 03:18:50 with no trial disc.
+- Account cleanup, 03:22: trial chat "Explain Hash Functions" (6b0d2cb9-...) deleted with "Also delete files uploaded or created in this chat" ticked (default) -> Recents "No chats". VM powered off from host and baseline restored.
+- Export: 1033 files in 67 s. Scoring 650 s.
+- **Score: strict 6/14 (43%), normalized 11/14 (79%), 8 partial, 0 absent** (same as CG-C0-R2). Prompts 1-6 complete (IndexedDB 000004.log; prompt1 also History, Sessions). Replies 1, 2, 4, 5, 6 complete when normalized; reply 3 partial (copied text includes the widget labels, as in R2). fileA/fileB partial.
+- disk.raw kept until the cross-check.
