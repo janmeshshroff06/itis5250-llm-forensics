@@ -211,3 +211,19 @@ One block per trial: who ran it, times, what the UI offered, anything unusual. T
 - Export: 1033 files in 67 s. Scoring 650 s.
 - **Score: strict 6/14 (43%), normalized 11/14 (79%), 8 partial, 0 absent** (same as CG-C0-R2). Prompts 1-6 complete (IndexedDB 000004.log; prompt1 also History, Sessions). Replies 1, 2, 4, 5, 6 complete when normalized; reply 3 partial (copied text includes the widget labels, as in R2). fileA/fileB partial.
 - disk.raw kept until the cross-check.
+
+## CG-C1-R1
+- Operator: Claude (Janmesh supervising). Cross-checker: ______
+- Disc attached: CG-C1-R1.iso (SHA-256 0a2d0a06...)
+- Start (baseline restored, VM started): 2026-11-30 03:32:03
+- UTM Window -> Fill; "Get Started" closed; Chrome PDF-viewer banner dismissed. chatgpt.com: logged in (itis, Free), Recents "No chats". New chat, default model.
+- Prompts 1-6 sent 03:35-03:39. reply_contains_marker: all six yes (no widget this time).
+- Uploads from E: via + -> "Add photos & files": memo_CG-C1-R1.txt, table_CG-C1-R1.csv, each with "Summarize this file." Both summarized correctly; replies quote FILA-/FILB- markers.
+- **C1, 03:42:** sidebar chat "..." (Pin, Rename, Share, Lock, Move to project, Archive, Delete) -> Delete -> "Delete chat? This will permanently delete Explain Hash Functions. This can't be undone." with **"Also delete files uploaded or created in this chat" ticked** (default, left ticked) -> Delete chat -> Recents "No chats". Checked for any separate file list: Library -> All "Create something new" (empty); Settings -> Data controls lists Shared links, Improve the model, Location, App access, Archived chats, Archive all, Delete all, Export data - **no uploaded-files list**, so nothing further to delete.
+- Final action (Data controls checked, nothing to delete): 2026-11-30 03:43:21
+- 10-minute wait ended; VM paused and powered off from host (no guest shutdown): 2026-11-30 03:53:35
+- Acquired: UTM snapshot CG-C1-R1 (qcow2 tag 82049A5C), disk.raw SHA-256 d52cfb8b... (logs/hashes.csv). Baseline restored; trial disc cleared (CD/DVD (empty)) at 03:57:28. No account cleanup needed (chat deleted in-trial).
+- Export: 1093 files in 62 s (3 deleted entries). Scoring 579 s.
+- **Score: strict 6/14 (43%), normalized 12/14 (86%), 8 partial, 0 absent** - same as CG-C0-R1 despite the in-app deletion. Prompts 1-6 complete (IndexedDB https_chatgpt.com_0 leveldb 000004.log; prompt1 also History and Sessions). Replies 1-6 complete when normalized, all in the same 000004.log. fileA/fileB partial.
+- Finding: ChatGPT's "Delete chat" (with files) did not remove the local IndexedDB copy within 10 minutes; LevelDB's .log is append-only, so deleted records stay until compaction. Not checked whether the hits are live or tombstoned records (cross-check item).
+- disk.raw kept until the cross-check.
