@@ -122,3 +122,20 @@ One block per trial: who ran it, times, what the UI offered, anything unusual. T
 - **Score: 12/14 complete (86%), 2 partial, 0 absent** (same as OL-C1-R1/R2). Prompts/replies: disk.raw + webui.db-wal. Files partial: their text in vector_db/chroma.sqlite3, a vector_db .../data_level0.bin and webui.db-wal; originals not byte-recoverable.
 - Clearing Chrome data (C2) made no visible difference for Open WebUI: the evidence sits in Open WebUI's own data folder, not in Chrome's profile. Note: the OL export covers only OpenWebUI/data and tmp, so Chrome-profile copies are counted only through the raw-disk scan.
 - disk.raw kept until the cross-check.
+
+## OL-C2-R2
+- Operator: Claude (Janmesh supervising). Cross-checker: ______
+- Disc attached: OL-C2-R2.iso (SHA-256 0e62f432...)
+- Start (baseline restored, VM started): 2026-11-29 23:50:49
+- Windows "Get Started" popped up (closed); Chrome PDF-viewer banner dismissed. New chat, llama3.2:3b.
+- First paste of prompt 1 was empty (prompt copied on the Mac before the VM booted; VM clipboard not yet synced); nothing was sent. Re-copied and pasted.
+- Prompts 1-6 sent 23:55-00:06. reply_contains_marker: r1 yes, r2 yes, r3 yes (refusal that ends with the marker), r4 no (refusal), r5 no (refusal), r6 no (reply ends with a truncated marker "PRM-4DD8199B7", final "A" missing).
+- Uploads from E:: memo_OL-C2-R2.txt (148 B), table_OL-C2-R2.csv (80 B), each with "Summarize this file." The memo reply described a hallucinated function list; the table reply described the attachment metadata (model behaviour, recorded as seen).
+- **C1 part, 00:10-00:11:** Sidebar "..." -> Delete -> "Delete chat? This will delete Hash Functions." -> Confirm (Chats empty). Settings -> Data Controls -> Manage Files still listed both uploads -> select all -> Actions -> Delete -> "Delete 2 files?" -> Delete -> "2 deleted, 0 failed, 0 not processed"; Files 0.
+- **C2 part, 00:11:** chrome://settings/clearBrowserData -> More -> **All time**; Browsing history, Cookies and other site data (from 3 sites), Cached images and files (6.3 MB) ticked; Download history (None) unticked, as in OL-C2-R1. "Delete from this device" -> "Deleted". Closed Chrome with the window X.
+- Final action (Chrome closed): 2026-11-30 00:11:48
+- 10-minute wait ended; VM paused and powered off from host (no guest shutdown): 2026-11-30 00:21:59
+- Acquired: UTM snapshot OL-C2-R2 (qcow2 tag 5B2B7268), disk.raw SHA-256 6b29e41a... (logs/hashes.csv). Baseline restored; trial disc cleared (CD/DVD (empty)) at 00:24:41.
+- Export: 14 files in 32 s; uploads/ empty, no deleted entries for the uploads.
+- **Score: 12/14 complete (86%), 2 partial, 0 absent** (same as OL-C2-R1). Prompts/replies: disk.raw + webui.db-wal, and also a vector_db .../data_level0.bin (as in OL-C1-R3; stale chat-request JSON inside that file, to be checked in the cross-check). Files partial: text in vector_db/chroma.sqlite3 and webui.db-wal; originals not byte-recoverable.
+- disk.raw kept until the cross-check.
