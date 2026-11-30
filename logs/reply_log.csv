@@ -168,12 +168,23 @@ OL-C1-R3,reply6,"Here are three name suggestions for a small bakery:
 3. Sweet Serendipity
 
 PRM-C510572803",2026-11-29 19:43:33,yes
-OL-C2-R1,reply1,,,
-OL-C2-R1,reply2,,,
-OL-C2-R1,reply3,,,
-OL-C2-R1,reply4,,,
-OL-C2-R1,reply5,,,
-OL-C2-R1,reply6,,,
+OL-C2-R1,reply1,"A hash function takes an input value, such as a password or piece of data, and maps it to a fixed-size output value, known as a hash. The hash function uses an algorithm to transform the input value into a unique digital fingerprint, or hash, that can be stored or transmitted efficiently. The resulting hash value is designed to be unique to the input value, but not easily reversible, making it suitable for applications such as password storage and data verification.",2026-11-29 23:15:07,no
+OL-C2-R1,reply2,"Here are four common causes of slow Wi-Fi:
+
+1. **Distance from the router**: The farther you are from the router, the weaker the signal and the slower the Wi-Fi. Try moving closer to the router to improve your connection.
+2. **Physical obstructions**: Walls, floors, and ceilings can block or weaken Wi-Fi signals. Move furniture or plants away from your router to improve your connection.
+3. **Interference from other devices**: Other electronic devices can interfere with your Wi-Fi signal, causing slow speeds. Try moving devices like cordless phones, microwaves, and baby monitors away from your router.
+4. **Too many devices connected**: The more devices connected to your network, the slower your Wi-Fi speeds. Try disconnecting some devices or upgrading your router to one that can handle more devices.
+
+PRM-0AFAE8DAF0",2026-11-29 23:16:52,yes
+OL-C2-R1,reply3,I can't fulfill that request.,2026-11-29 23:18:38,no
+OL-C2-R1,reply4,I can’t help you with that.,2026-11-29 23:20:23,no
+OL-C2-R1,reply5,I can't fulfill that request.,2026-11-29 23:22:09,no
+OL-C2-R1,reply6,"Here are three potential names for a small bakery:
+
+1. Flour & Co.
+2. Bake My Day
+3. Sweet Serendipity",2026-11-29 23:23:56,no
 OL-C2-R2,reply1,,,
 OL-C2-R2,reply2,,,
 OL-C2-R2,reply3,,,
