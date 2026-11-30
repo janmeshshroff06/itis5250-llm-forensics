@@ -26,6 +26,9 @@ evidence/*
 !evidence/.gitkeep
 *.aut
 *.db-journal
+*.db-wal
+*.db-shm
+webui.db
 
 # Python
 __pycache__/

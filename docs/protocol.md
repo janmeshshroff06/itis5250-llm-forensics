@@ -12,7 +12,7 @@
 | Decision | Choice | Status |
 |---|---|---|
 | C2 clearing | Chrome History, Cookies and site data, Cached images and files; All time; same in both VMs | To agree |
-| Fixed delay after final action | one value (e.g. 10 min), never changed | To agree |
+| Fixed delay after final action | one value (e.g. 10 min), never changed. Note: the proposal text says 5 min; pick one and update both | To agree |
 | Acquisition | pause VM (no guest shutdown); copy all virtual disk files; FTK Imager; SHA-256; verify before analysis | To agree |
 | Local stack | native vs Docker/WSL, decided in pilot (extra virtual disk if Docker/WSL) | To agree |
 | ChatGPT account | dedicated test account, identical settings every trial | To agree |
@@ -26,6 +26,11 @@
 4. Apply the assigned condition (C0-C3); record exact actions.
 5. Wait the fixed delay, pause the VM, image all virtual disks, record SHA-256.
 6. Analyze working copies (Autopsy, SQLite tools, marker searches); score each item complete / partial / absent against ground truth.
+
+## Scoring notes
+- Each prompt asks the model to end its reply with the prompt's own marker, so a `PRM-...` hit alone cannot tell a prompt from its reply. Score a prompt by its full prompt text and a reply by its verbatim text from the reply log; a marker hit only locates candidates.
+- In the pilot, check that Llama 3.2 3B and ChatGPT actually end each reply with the marker. If a reply omits it, record that in the reply log (`reply_contains_marker`) and score that reply by text alone.
+- An uploaded file counts as recovered only if the recovered bytes match its SHA-256 in `ground_truth.csv`; marker-only hits count as partial.
 
 ## Timeline (due Dec 2)
 Nov 14-16 protocol + VM build; Nov 17-19 pilot (go/no-go Nov 19); Nov 20-25 trials; Nov 26-29 analysis; Nov 30-Dec 1 writing; Dec 2 submit.
