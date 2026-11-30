@@ -11,6 +11,14 @@ the trial's 14 items and writes one row per item:
     partial   the item's marker, or a 40-byte segment of its text, found
     absent    nothing found
 
+A second score, score_normalized, also counts a prompt or reply as complete
+when its *normalized* text is found: Markdown removed (headings, **bold**,
+`code`, list bullets/numbers, checkboxes) and all whitespace collapsed to
+single spaces. Some apps keep a plain-text copy of a message (e.g. ChatGPT's
+IndexedDB search index stores replies that way), so the strict byte match
+misses text that is in fact fully present. Files are never normalized: a file
+is complete only if its exact bytes are found. Strict `score` is unchanged.
+
 Each text is searched as UTF-8, UTF-16LE and JSON-escaped UTF-8, because
 SQLite, Chrome LevelDB/IndexedDB and HTTP cache store it differently.
 Compressed data (gzip/brotli cache bodies, Snappy blocks in LevelDB) is NOT
@@ -29,6 +37,7 @@ import hashlib
 import json
 import mmap
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -49,6 +58,14 @@ def variants(text):
     if "\r\n" not in text and "\n" in text:
         out["utf8_crlf"] = text.replace("\n", "\r\n").encode("utf-8")
     return out
+
+
+def normalize(text):
+    """Plain-text form of a message: Markdown removed, whitespace collapsed."""
+    t = re.sub(r"^[ \t]{0,3}#{1,6}[ \t]+", "", text, flags=re.M)
+    t = re.sub(r"^[ \t]*(?:[-*+][ \t]+(?:\[[ xX]\][ \t]+)?|\d+[.)][ \t]+)", "", t, flags=re.M)
+    t = t.replace("**", "").replace("__", "").replace("`", "")
+    return re.sub(r"\s+", " ", t).strip()
 
 
 def segments(text):
@@ -106,6 +123,10 @@ def build_patterns(items):
             if it.get("full"):
                 for enc, p in variants(it["full"]).items():
                     add(p, (it["item"], "complete", enc))
+                n = normalize(it["full"])
+                if n != it["full"]:
+                    for enc, p in variants(n).items():
+                        add(p, (it["item"], "normalized", enc))
                 for seg in segments(it["full"]):
                     for enc, p in variants(seg).items():
                         add(p, (it["item"], "segment", enc))
@@ -174,7 +195,7 @@ def drop_contained(hits):
     inside another item's complete match is evidence for that item only."""
     spans = {}
     for h in hits:
-        if h["level"] == "complete":
+        if h["level"] in ("complete", "normalized"):
             spans.setdefault(h["file"], []).append((h["offset"], h["offset"] + h["len"], h["item"]))
     keep = []
     for h in hits:
@@ -204,12 +225,14 @@ def main():
         scan_file(p, pats, hits)
     hits = drop_contained(hits)
 
-    rank = {"complete": 3, "content_crlf": 2, "segment": 1, "marker": 1}
+    rank = {"complete": 3, "content_crlf": 2, "normalized": 2, "segment": 1, "marker": 1}
     rows = []
     for it in items:
         mine = [h for h in hits if h["item"] == it["item"]]
         best = max((rank[h["level"]] for h in mine), default=0)
         score = {3: "complete", 2: "partial", 1: "partial", 0: "absent"}[best]
+        norm_hits = [h for h in mine if h["level"] == "normalized"]
+        score_norm = "complete" if (score == "complete" or norm_hits) else score
         note = ""
         if it["kind"] == "reply" and not it.get("full"):
             note = "no verbatim reply in reply log; only marker searched"
@@ -218,7 +241,9 @@ def main():
         srcs = sorted({os.path.relpath(h["file"], ev if ev.is_dir() else ev.parent) for h in mine if rank[h["level"]] == best})
         rows.append({"trial_id": a.trial, "environment": a.trial[:2], "condition": a.trial[3:5],
                      "rep": a.trial[-1], "item": it["item"], "kind": it["kind"], "score": score,
-                     "hit_count": len(mine), "best_sources": "; ".join(srcs[:5]), "note": note})
+                     "hit_count": len(mine), "best_sources": "; ".join(srcs[:5]), "note": note,
+                     "score_normalized": score_norm,
+                     "normalized_sources": "; ".join(sorted({os.path.relpath(h["file"], ev if ev.is_dir() else ev.parent) for h in norm_hits})[:5])})
 
     out = Path(a.out)
     (out / "hits").mkdir(parents=True, exist_ok=True)
@@ -239,9 +264,12 @@ def main():
 
     done = sum(r["score"] == "complete" for r in rows)
     part = sum(r["score"] == "partial" for r in rows)
-    print(f"{a.trial}: {done}/14 complete ({done / 14:.0%}), {part} partial, {14 - done - part} absent")
+    dn = sum(r["score_normalized"] == "complete" for r in rows)
+    print(f"{a.trial}: {done}/14 complete ({done / 14:.0%}), {part} partial, {14 - done - part} absent"
+          f" | normalized: {dn}/14 complete ({dn / 14:.0%})")
     for r in rows:
-        print(f"  {r['item']:8} {r['score']:9} {r['best_sources']} {r['note']}")
+        extra = f" [normalized complete: {r['normalized_sources']}]" if r["score"] != "complete" and r["score_normalized"] == "complete" else ""
+        print(f"  {r['item']:8} {r['score']:9} {r['best_sources']} {r['note']}{extra}")
 
 
 if __name__ == "__main__":

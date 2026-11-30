@@ -23,13 +23,15 @@ for r in rows:
 trials = []
 for t, items in sorted(by_trial.items()):
     c = sum(i["score"] == "complete" for i in items)
+    cn = sum(i.get("score_normalized", i["score"]) == "complete" for i in items)
     p = sum(i["score"] == "partial" for i in items)
     kinds = {k: sum(i["score"] == "complete" for i in items if i["kind"] == k) for k in ("prompt", "reply", "file")}
     trials.append({"trial_id": t, "environment": t[:2], "condition": t[3:5], "rep": t[-1],
                    "complete": c, "partial": p, "absent": len(items) - c - p,
                    "prompts_complete": kinds["prompt"], "replies_complete": kinds["reply"], "files_complete": kinds["file"],
                    "pct_complete": round(100 * c / len(items), 1),
-                   "pct_any": round(100 * (c + p) / len(items), 1)})
+                   "pct_any": round(100 * (c + p) / len(items), 1),
+                   "complete_normalized": cn, "pct_complete_normalized": round(100 * cn / len(items), 1)})
 with open(A / "trial_summary.csv", "w", newline="", encoding="utf-8") as f:
     w = csv.DictWriter(f, fieldnames=list(trials[0].keys()))
     w.writeheader(); w.writerows(trials)
@@ -39,18 +41,20 @@ for e in ENV:
     for cond in CONDS:
         v = [t["pct_complete"] for t in trials if t["environment"] == e and t["condition"] == cond]
         va = [t["pct_any"] for t in trials if t["environment"] == e and t["condition"] == cond]
+        vn = [t["pct_complete_normalized"] for t in trials if t["environment"] == e and t["condition"] == cond]
         if v:
             cells.append({"environment": ENV[e], "condition": cond, "n": len(v),
                           "mean_pct_complete": round(sum(v) / len(v), 1), "min": min(v), "max": max(v),
-                          "mean_pct_any": round(sum(va) / len(va), 1)})
+                          "mean_pct_any": round(sum(va) / len(va), 1),
+                          "mean_pct_complete_normalized": round(sum(vn) / len(vn), 1)})
 with open(A / "cell_summary.csv", "w", newline="", encoding="utf-8") as f:
     w = csv.DictWriter(f, fieldnames=list(cells[0].keys()))
     w.writeheader(); w.writerows(cells)
 
-md = ["| Environment | Condition | n | Mean % complete | Range | Mean % complete or partial |", "|---|---|---|---|---|---|"]
-md += [f"| {c['environment']} | {c['condition']} | {c['n']} | {c['mean_pct_complete']} | {c['min']}-{c['max']} | {c['mean_pct_any']} |" for c in cells]
-md += ["", "| Trial | Prompts (/6) | Replies (/6) | Files (/2) | Complete (/14) | Partial | % complete |", "|---|---|---|---|---|---|---|"]
-md += [f"| {t['trial_id']} | {t['prompts_complete']} | {t['replies_complete']} | {t['files_complete']} | {t['complete']} | {t['partial']} | {t['pct_complete']} |" for t in trials]
+md = ["| Environment | Condition | n | Mean % complete (strict) | Range | Mean % complete (normalized) | Mean % complete or partial |", "|---|---|---|---|---|---|---|"]
+md += [f"| {c['environment']} | {c['condition']} | {c['n']} | {c['mean_pct_complete']} | {c['min']}-{c['max']} | {c['mean_pct_complete_normalized']} | {c['mean_pct_any']} |" for c in cells]
+md += ["", "| Trial | Prompts (/6) | Replies (/6) | Files (/2) | Complete strict (/14) | Complete normalized (/14) | Partial | % complete strict |", "|---|---|---|---|---|---|---|---|"]
+md += [f"| {t['trial_id']} | {t['prompts_complete']} | {t['replies_complete']} | {t['files_complete']} | {t['complete']} | {t['complete_normalized']} | {t['partial']} | {t['pct_complete']} |" for t in trials]
 (A / "results_tables.md").write_text("\n".join(md) + "\n", encoding="utf-8")
 
 try:

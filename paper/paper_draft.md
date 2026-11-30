@@ -85,6 +85,8 @@ The full checklist is in `docs/run_sheet.md`. In summary, for each trial:
 - **Partial:** only the item's marker, or a 40-byte segment of its text, was found.
 - **Absent:** nothing was found.
 
+Some applications keep a plain-text copy of a message rather than the text the user saw. ChatGPT, for example, stores each reply in its IndexedDB search index with Markdown removed and line breaks collapsed to spaces, so a byte-exact search for the copied reply misses text that is fully present. We therefore report a second, **normalized** score alongside the strict one: a prompt or reply also counts as complete if its normalized text (Markdown headings, bold, code marks, list bullets, numbers and checkboxes removed; all whitespace collapsed to single spaces) is found. Files are never normalized; a file is complete only if its exact bytes are found. The strict score is unchanged, and every trial was scored both ways with the same script.
+
 A prompt and its reply share a marker. A marker found inside a complete prompt therefore counts for the prompt only, not the reply. The **primary measure** is the percentage of the 14 items recovered *complete*. Partial recovery and evidence locations are reported alongside it. A second team member independently re-ran each trial's scoring and confirmed at least two hits per trial in Autopsy's hex viewer. With three repetitions per cell, we report every trial and the range, and draw descriptive rather than inferential conclusions.
 
 ---

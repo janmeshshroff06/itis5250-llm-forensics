@@ -28,6 +28,7 @@
 6. Analyze working copies (Autopsy, SQLite tools, marker searches); score each item complete / partial / absent against ground truth.
 
 ## Scoring notes
+- Two scores per item: strict (exact bytes) and normalized (prompt/reply text with Markdown removed and whitespace collapsed, for apps that store a plain-text copy, e.g. ChatGPT IndexedDB). Files: exact bytes only. See score_evidence.py.
 - Each prompt asks the model to end its reply with the prompt's own marker, so a `PRM-...` hit alone cannot tell a prompt from its reply. Score a prompt by its full prompt text and a reply by its verbatim text from the reply log; a marker hit only locates candidates.
 - In the pilot, check that Llama 3.2 3B and ChatGPT actually end each reply with the marker. If a reply omits it, record that in the reply log (`reply_contains_marker`) and score that reply by text alone.
 - An uploaded file counts as recovered only if the recovered bytes match its SHA-256 in `ground_truth.csv`; marker-only hits count as partial.

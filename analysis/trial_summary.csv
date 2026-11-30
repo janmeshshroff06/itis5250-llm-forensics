@@ -1,0 +1,11 @@
+trial_id,environment,condition,rep,complete,partial,absent,prompts_complete,replies_complete,files_complete,pct_complete,pct_any,complete_normalized,pct_complete_normalized
+CG-C0-R1,CG,C0,1,6,8,0,6,0,0,42.9,100.0,12,85.7
+OL-C0-R1,OL,C0,1,14,0,0,6,6,2,100.0,100.0,14,100.0
+OL-C0-R2,OL,C0,2,14,0,0,6,6,2,100.0,100.0,14,100.0
+OL-C0-R3,OL,C0,3,14,0,0,6,6,2,100.0,100.0,14,100.0
+OL-C1-R1,OL,C1,1,12,2,0,6,6,0,85.7,100.0,12,85.7
+OL-C1-R2,OL,C1,2,12,2,0,6,6,0,85.7,100.0,12,85.7
+OL-C1-R3,OL,C1,3,13,1,0,6,6,1,92.9,100.0,13,92.9
+OL-C2-R1,OL,C2,1,12,2,0,6,6,0,85.7,100.0,12,85.7
+OL-C2-R2,OL,C2,2,12,2,0,6,6,0,85.7,100.0,12,85.7
+OL-C2-R3,OL,C2,3,12,2,0,6,6,0,85.7,100.0,12,85.7

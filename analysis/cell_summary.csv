@@ -1,0 +1,5 @@
+environment,condition,n,mean_pct_complete,min,max,mean_pct_any,mean_pct_complete_normalized
+ChatGPT (Chrome),C0,1,42.9,42.9,42.9,100.0,85.7
+Ollama + Open WebUI,C0,3,100.0,100.0,100.0,100.0,100.0
+Ollama + Open WebUI,C1,3,88.1,85.7,92.9,100.0,88.1
+Ollama + Open WebUI,C2,3,85.7,85.7,85.7,100.0,85.7
