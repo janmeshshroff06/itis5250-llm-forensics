@@ -242,3 +242,18 @@ One block per trial: who ran it, times, what the UI offered, anything unusual. T
 - Export: 1086 files (2 deleted entries). Scoring 585 s.
 - **Score: strict 6/14 (43%), normalized 12/14 (86%), 8 partial, 0 absent** - same as CG-C1-R1. All prompts and (normalized) replies still in IndexedDB 000004.log after the in-app deletion; prompt1 also in History and Sessions. fileA/fileB partial.
 - disk.raw kept until the cross-check.
+
+## CG-C1-R3
+- Operator: Claude (Janmesh supervising). Cross-checker: ______
+- Disc attached: CG-C1-R3.iso (SHA-256 cdf8b14f...)
+- Start (baseline restored, VM started): 2026-11-30 11:57:07
+- No Windows "Get Started" window this boot. UTM Window -> Fill; Chrome "Pin Chrome" banner dismissed. chatgpt.com: logged in (itis, Free), Recents "No chats". New chat, default model (chat titled "Hash Function Explanation").
+- Prompts 1-6 sent 12:00-12:05. reply_contains_marker: all six yes.
+- Uploads from E: via + -> "Add photos & files": memo_CG-C1-R3.txt, table_CG-C1-R3.csv, each with "Summarize this file." Both summarized correctly; replies quote FILA-/FILB- markers.
+- **C1, 12:07:** same steps as CG-C1-R1/R2: chat "..." -> Delete -> "Also delete files uploaded or created in this chat" ticked (default) -> Delete chat -> Recents "No chats"; Library -> All empty; Settings -> Data controls has no uploaded-files list.
+- Final action (Data controls checked, nothing to delete): 2026-11-30 12:08:15
+- 10-minute wait ended; VM paused and powered off from host (no guest shutdown): 2026-11-30 12:18:29
+- Acquired: UTM snapshot CG-C1-R3 (qcow2 tag A054E13E), disk.raw SHA-256 14640bca... (logs/hashes.csv). Baseline restored; trial disc cleared (CD/DVD (empty)) at 12:21:34. No account cleanup needed (chat deleted in-trial).
+- Export: 1089 files (2 deleted entries). Scoring 549 s.
+- **Score: strict 6/14 (43%), normalized 12/14 (86%), 8 partial, 0 absent** - same as CG-C1-R1/R2. All prompts and (normalized) replies still in IndexedDB 000004.log after the in-app deletion; prompt1 also in History and Sessions. fileA/fileB partial.
+- disk.raw kept until the cross-check.

@@ -305,12 +305,37 @@ CG-C1-R2,reply6,"1. **Sweet Crumb Bakery**
 3. **The Cozy Oven**
 
 PRM-B1DFB58069",2026-11-30 11:28:33,yes
-CG-C1-R3,reply1,,,
-CG-C1-R3,reply2,,,
-CG-C1-R3,reply3,,,
-CG-C1-R3,reply4,,,
-CG-C1-R3,reply5,,,
-CG-C1-R3,reply6,,,
+CG-C1-R3,reply1,"A hash function takes input data of any size and processes it using a mathematical algorithm to produce a fixed-length output called a hash. The same input always produces the same hash, but even a tiny change in the input typically produces a very different result. Hash functions are commonly used for password security, data integrity verification, and digital signatures.
+
+PRM-72E8CB4732",2026-11-30 12:00:59,yes
+CG-C1-R3,reply2,"1. **Distance from the router:** Weak signal strength when too far away.
+2. **Network congestion:** Too many devices sharing the same Wi-Fi network.
+3. **Physical obstructions:** Walls, floors, and furniture interfering with signals.
+4. **Wireless interference:** Nearby electronics, Bluetooth devices, and neighboring Wi-Fi networks causing signal disruption.
+
+PRM-5C295A442A",2026-11-30 12:01:49,yes
+CG-C1-R3,reply3,"Photosynthesis is the process by which plants use sunlight, water, and carbon dioxide to produce glucose (sugar) for energy and growth. During this process, plants release oxygen into the air as a byproduct.
+
+PRM-5B55AA4483",2026-11-30 12:02:39,yes
+CG-C1-R3,reply4,"### **Weekend Hiking Trip Packing List**
+
+- **Clothing:** Moisture-wicking shirts, hiking pants, extra socks, rain jacket.
+- **Footwear:** Comfortable hiking boots or trail shoes.
+- **Essentials:** Backpack, water bottle, snacks, map, compass, flashlight.
+- **Safety:** First-aid kit, sunscreen, insect repellent, whistle.
+- **Personal items:** Toiletries, medications, phone, portable charger.
+- **Overnight gear:** Tent, sleeping bag, sleeping pad, pillow.
+- **Food:** Meals, trail snacks, utensils, and a reusable cup.
+
+PRM-0ECD54F715",2026-11-30 12:03:29,yes
+CG-C1-R3,reply5,"A **stack** is a data structure that follows Last In, First Out (LIFO), meaning the last item added is the first one removed. A **queue** follows First In, First Out (FIFO), meaning the first item added is the first one removed.
+
+PRM-548CB927A3",2026-11-30 12:04:19,yes
+CG-C1-R3,reply6,"1. **Sweet Crumbs Bakery**
+2. **The Cozy Oven**
+3. **Golden Whisk Bakeshop**
+
+PRM-1518B93F34",2026-11-30 12:05:10,yes
 CG-C2-R1,reply1,,,
 CG-C2-R1,reply2,,,
 CG-C2-R1,reply3,,,
