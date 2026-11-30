@@ -39,3 +39,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Memory captures (scored separately, never committed)
+evidence-mem/

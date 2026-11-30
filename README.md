@@ -2,21 +2,22 @@
 
 ITIS 5250, Fall 2026. Team: Janmesh Shroff, Harsh Bhatewara, Hamsita Tallapragada.
 
-Compares recovery of deleted conversations and uploaded files from Windows 11 disk evidence: ChatGPT in Chrome vs Ollama (Llama 3.2 3B) with Open WebUI. 24 trials = 2 environments x 4 conditions (C0-C3) x 3 repetitions. Scope: the Windows endpoint only, not OpenAI servers.
+Compares recovery of deleted conversations and uploaded files from Windows 11 disk evidence: ChatGPT in Chrome vs Ollama (Llama 3.2 3B) with Open WebUI. 18 trials = 2 environments x 3 conditions (C0-C2) x 3 repetitions (reduced from the planned 24; C3 dropped, see logs/deviations.md). Scope: the Windows endpoint only, not OpenAI servers.
 
 ## Conditions
 - C0: leave chats and uploads intact
 - C1: delete chats and uploaded files with the application's controls
 - C2: C1, then clear Chrome history, cookies/site data and cached files (all time)
-- C3: C2, then reboot Windows (do not reopen Chrome before acquisition)
+- C3 (dropped 2026-11-30, not run): C2, then reboot Windows (do not reopen Chrome before acquisition)
 
 ## Layout
 | Folder | Contents |
 |---|---|
-| `scripts/` | `make_trial_materials.py` (fixed seed, regenerates all markers) and later analysis scripts |
+| `scripts/` | `make_trial_materials.py` (fixed seed, regenerates all markers), `score_evidence.py` (scores one trial's evidence), `summarize_results.py` (tables and chart for the paper) |
 | `trial_materials/` | Per-trial prompts and upload files, `ground_truth.csv`, `reply_log_template.csv` |
-| `docs/` | Protocol, decisions, proposal drafts |
-| `logs/` | Trial logs, image hash records (SHA-256) |
+| `docs/` | Protocol, decisions, `run_sheet.md` (per-trial checklist, VirtualBox), `run_sheet_utm.md` (same for UTM on Apple Silicon, used with `scripts/process_trial.sh`) |
+| `paper/` | Final paper draft (SANS format) |
+| `logs/` | `reply_log.csv`, `hashes.csv`, `deviations.md` |
 | `analysis/` | Scoring sheets, recovery-rate results |
 | `evidence/` | Local only; ignored by Git |
 
