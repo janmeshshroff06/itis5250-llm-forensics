@@ -139,3 +139,19 @@ One block per trial: who ran it, times, what the UI offered, anything unusual. T
 - Export: 14 files in 32 s; uploads/ empty, no deleted entries for the uploads.
 - **Score: 12/14 complete (86%), 2 partial, 0 absent** (same as OL-C2-R1). Prompts/replies: disk.raw + webui.db-wal, and also a vector_db .../data_level0.bin (as in OL-C1-R3; stale chat-request JSON inside that file, to be checked in the cross-check). Files partial: text in vector_db/chroma.sqlite3 and webui.db-wal; originals not byte-recoverable.
 - disk.raw kept until the cross-check.
+
+## OL-C2-R3
+- Operator: Claude (Janmesh supervising). Cross-checker: ______
+- Disc attached: OL-C2-R3.iso (SHA-256 e5341399...)
+- Start (baseline restored, VM started): 2026-11-30 00:33:08
+- Windows "Get Started" popped up (closed); Chrome PDF-viewer banner dismissed. New chat, llama3.2:3b.
+- Prompts 1-6 sent 00:36-00:47. reply_contains_marker: r1 no (refusal), r2 yes, r3 no (refusal), r4 no (refusal), r5 no (refusal), r6 yes.
+- Uploads from E:: memo_OL-C2-R3.txt (148 B), table_OL-C2-R3.csv (80 B), each with "Summarize this file." Both replies described hallucinated automation/attachment content rather than the files (model behaviour, recorded as seen).
+- **C1 part, 00:51:** Sidebar "..." -> Delete -> "Delete chat? This will delete Hash Functions Explained." -> Confirm (Chats empty). Settings -> Data Controls -> Manage Files still listed both uploads -> select all -> Actions -> Delete -> "Delete 2 files?" -> Delete -> "2 deleted, 0 failed, 0 not processed"; Files 0.
+- **C2 part, 00:51-00:52:** chrome://settings/clearBrowserData -> More -> **All time**. After the clicks, Browsing history showed unticked (a stray click); re-ticked it and checked before deleting: Browsing history, Cookies and other site data (from 3 sites), Cached images and files (6.3 MB) ticked; Download history (None) unticked, as in R1/R2. "Delete from this device" -> "Deleted". Closed Chrome with the window X.
+- Final action (Chrome closed): 2026-11-30 00:52:12
+- 10-minute wait ended; VM paused and powered off from host (no guest shutdown): 2026-11-30 01:02:24
+- Acquired: UTM snapshot OL-C2-R3 (qcow2 tag AE789C93), disk.raw SHA-256 aac5dcee... (logs/hashes.csv). Baseline restored; trial disc cleared (CD/DVD (empty)) at 01:06:17.
+- Export: 14 files in 32 s; uploads/ empty, no deleted entries for the uploads.
+- **Score: 12/14 complete (86%), 2 partial, 0 absent** (same as OL-C2-R1/R2). Prompts/replies: disk.raw + webui.db-wal. Files partial: text in vector_db/chroma.sqlite3 and webui.db-wal; originals not byte-recoverable.
+- disk.raw kept until the cross-check.

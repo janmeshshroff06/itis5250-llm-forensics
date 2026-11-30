@@ -17,3 +17,5 @@ OL-C2-R1,trial disc OL-C2-R1.iso (memo+table; contents hash-checked vs ground_tr
 OL-C2-R1,disk.raw (UTM snapshot OL-C2-R1 = qcow2 tag 8E48C4FC-85EF-4486-BC50-818C83D7EFBF of OL-base),bcdc9085760c87f40c48ba2d9ee76fee93297a09b13205d40155ff5b4fb38888,2026-11-29 23:41:33,claude-operator,
 OL-C2-R2,trial disc OL-C2-R2.iso (memo+table; contents hash-checked vs ground_truth),0e62f432871edfeef1813253bce9b0c7480d87104f939e96f802c42091824b80,2026-11-29 23:50:22,claude-operator,
 OL-C2-R2,disk.raw (UTM snapshot OL-C2-R2 = qcow2 tag 5B2B7268-8EF2-43C6-8733-D2F596E61EDC of OL-base),6b29e41a728a2ed100d879143097fa7f8618d16164dde3b1d172582a43227505,2026-11-30 00:24:15,claude-operator,
+OL-C2-R3,trial disc OL-C2-R3.iso (memo+table; contents hash-checked vs ground_truth),e5341399e72a726d19e57367cad388baf99dc9f4f3fdd15b4dd7f6f39cdba8c8,2026-11-30 00:32:42,claude-operator,
+OL-C2-R3,disk.raw (UTM snapshot OL-C2-R3 = qcow2 tag AE789C93-FD4A-435E-8216-9CB5444143F7 of OL-base),aac5dcee2a4bf06f80464db7977085d73f80d9f774a5ad3789b87d2339b5910a,2026-11-30 01:04:41,claude-operator,
