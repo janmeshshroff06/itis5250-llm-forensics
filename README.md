@@ -13,7 +13,7 @@ Compares recovery of deleted conversations and uploaded files from Windows 11 di
 ## Layout
 | Folder | Contents |
 |---|---|
-| `scripts/` | `make_trial_materials.py` (fixed seed, regenerates all markers), `score_evidence.py` (scores one trial's evidence), `summarize_results.py` (tables and chart for the paper) |
+| `scripts/` | `make_trial_materials.py` (fixed seed, regenerates all markers), `score_evidence.py` (scores one trial's evidence), `summarize_results.py` (tables and chart for the paper), `summarize_locations.py` (where each item's evidence was found), `export_artifacts.sh` / `locate_hits.sh` (The Sleuth Kit export and cluster-level location of raw-disk hits), `leveldb_log_state.py` (live vs superseded records in a Chrome IndexedDB log) |
 | `trial_materials/` | Per-trial prompts and upload files, `ground_truth.csv`, `reply_log_template.csv` |
 | `docs/` | Protocol, decisions, `run_sheet.md` (per-trial checklist, VirtualBox), `run_sheet_utm.md` (same for UTM on Apple Silicon, used with `scripts/process_trial.sh`) |
 | `paper/` | Final paper draft (SANS format) |

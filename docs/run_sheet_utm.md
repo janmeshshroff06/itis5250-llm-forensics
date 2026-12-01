@@ -118,9 +118,10 @@ All host commands are run from the repo folder on the Mac.
 - [ ] Decode the Chrome cache and LevelDB into `export/decoded/` (ChromeCacheView or `ccl_chromium_reader`), as in the VirtualBox sheet.
 - [ ] Score the trial on the Mac:
   ```bash
-  python3 -m pip install pyahocorasick
-  python3 scripts/score_evidence.py --trial <ID> --evidence evidence/<ID>
+  .venv/bin/python -m pip install pyahocorasick   # once; the project venv already has it
+  .venv/bin/python scripts/score_evidence.py --trial <ID> --evidence evidence/<ID>
   ```
+  Run it with the same Python that has `pyahocorasick` (the project `.venv`). Without it the scorer falls back to one pass over the image per pattern: same results, but CG-C2-R3 took over 40 minutes that way instead of about 10. The scorer prints a warning when this happens.
 - [ ] The cross-checker re-runs the command and opens at least two of the hits in `analysis/hits/<ID>.csv` in a hex view (Autopsy, or `xxd -s <offset> -l 256 evidence/<ID>/disk.raw` for hits in the image). If the cross-check happens later, rebuild the image first with `scripts/process_trial.sh regen <ID>`, which also re-verifies the hash.
 - [ ] Commit `analysis/item_scores.csv`, `analysis/hits/<ID>.csv`, `logs/reply_log.csv` and `logs/hashes.csv`. **Never commit `evidence/` or `evidence-mem/`.**
 - [ ] Free the space: `scripts/process_trial.sh release <ID>`. It re-hashes `disk.raw`, and deletes it only if the hash matches and the trial has been scored. The snapshot and `export/` stay.

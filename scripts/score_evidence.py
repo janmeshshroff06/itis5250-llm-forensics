@@ -146,6 +146,11 @@ def scan_file(path, pats, hits, chunk=64 << 20):
         import ahocorasick
     except ImportError:
         ahocorasick = None
+        if size > 1 << 30 and not getattr(scan_file, "_warned", False):
+            scan_file._warned = True
+            print("WARNING: pyahocorasick not installed in this Python; falling back to one full pass per "
+                  "pattern, which takes several times longer on a disk image. Use .venv/bin/python "
+                  "(or pip install pyahocorasick). Results are the same either way.", file=sys.stderr)
     with open(path, "rb") as f:
         if ahocorasick:
             A = getattr(scan_file, "_automaton", None)

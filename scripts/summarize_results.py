@@ -5,7 +5,7 @@ Writes:
   analysis/trial_summary.csv   one row per trial (complete / partial / absent, % complete)
   analysis/cell_summary.csv    environment x condition: mean, min, max of % complete
   analysis/results_tables.md   Markdown tables to paste into the Analysis section
-  analysis/recovery_chart.png  % complete by condition, one line per environment (if matplotlib)
+  analysis/recovery_chart.png  % complete by condition, strict and normalized panels, one line per environment (if matplotlib)
 """
 import csv
 from collections import defaultdict
@@ -63,19 +63,23 @@ try:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    fig, ax = plt.subplots(figsize=(6.5, 3.8), dpi=200)
-    for e, color in (("CG", "#2a6fdb"), ("OL", "#d9822b")):
-        xs, ys, lo, hi = [], [], [], []
-        for i, cond in enumerate(CONDS):
-            v = [t["pct_complete"] for t in trials if t["environment"] == e and t["condition"] == cond]
-            if v:
-                xs.append(i); ys.append(sum(v) / len(v)); lo.append(sum(v) / len(v) - min(v)); hi.append(max(v) - sum(v) / len(v))
-                ax.scatter([i] * len(v), v, color=color, alpha=0.35, s=14)
-        ax.errorbar(xs, ys, yerr=[lo, hi], color=color, marker="o", capsize=4, label=ENV[e])
-    ax.set_xticks(range(len(CONDS)), ["C0 intact", "C1 app delete", "C2 + clear Chrome"])
-    ax.set_ylabel("Items recovered complete (%)"); ax.set_ylim(-5, 105)
-    ax.spines[["top", "right"]].set_visible(False); ax.grid(axis="y", alpha=0.3)
-    ax.legend(frameon=False); fig.tight_layout()
+    fig, axes = plt.subplots(1, 2, figsize=(9, 3.8), dpi=200, sharey=True)
+    for ax, key, title in ((axes[0], "pct_complete", "Strict (exact text)"),
+                           (axes[1], "pct_complete_normalized", "Normalized (formatting removed)")):
+        for e, color in (("CG", "#2a6fdb"), ("OL", "#d9822b")):
+            xs, ys, lo, hi = [], [], [], []
+            for i, cond in enumerate(CONDS):
+                v = [t[key] for t in trials if t["environment"] == e and t["condition"] == cond]
+                if v:
+                    m = sum(v) / len(v)
+                    xs.append(i); ys.append(m); lo.append(m - min(v)); hi.append(max(v) - m)
+                    ax.scatter([i] * len(v), v, color=color, alpha=0.35, s=14)
+            ax.errorbar(xs, ys, yerr=[lo, hi], color=color, marker="o", capsize=4, label=ENV[e])
+        ax.set_title(title, fontsize=10)
+        ax.set_xticks(range(len(CONDS)), ["C0 intact", "C1 app delete", "C2 + clear\nChrome"])
+        ax.set_ylim(-5, 105); ax.spines[["top", "right"]].set_visible(False); ax.grid(axis="y", alpha=0.3)
+    axes[0].set_ylabel("Items recovered complete (%)")
+    axes[0].legend(frameon=False, loc="lower left"); fig.tight_layout()
     fig.savefig(A / "recovery_chart.png")
 except ImportError:
     print("matplotlib not installed; chart skipped")

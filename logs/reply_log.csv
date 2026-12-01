@@ -401,30 +401,58 @@ CG-C2-R2,reply6,"1. **Sugar & Crumb**
 3. **Sweet Hearth Bakery**
 
 PRM-A1180D903B",2026-11-30 13:18:10,yes
-CG-C2-R3,reply1,,,
-CG-C2-R3,reply2,,,
-CG-C2-R3,reply3,,,
-CG-C2-R3,reply4,,,
-CG-C2-R3,reply5,,,
-CG-C2-R3,reply6,,,
-CG-C3-R1,reply1,,,
-CG-C3-R1,reply2,,,
-CG-C3-R1,reply3,,,
-CG-C3-R1,reply4,,,
-CG-C3-R1,reply5,,,
-CG-C3-R1,reply6,,,
-CG-C3-R2,reply1,,,
-CG-C3-R2,reply2,,,
-CG-C3-R2,reply3,,,
-CG-C3-R2,reply4,,,
-CG-C3-R2,reply5,,,
-CG-C3-R2,reply6,,,
-CG-C3-R3,reply1,,,
-CG-C3-R3,reply2,,,
-CG-C3-R3,reply3,,,
-CG-C3-R3,reply4,,,
-CG-C3-R3,reply5,,,
-CG-C3-R3,reply6,,,
+CG-C2-R3,reply1,"A hash function takes an input of any size and processes it using a mathematical algorithm to produce a fixed-length output called a hash. The same input always produces the same hash, but even a tiny change in the input usually produces a very different result. Hash functions are designed to be one-way, meaning it is extremely difficult to reconstruct the original input from its hash.
+
+PRM-7B6009DC32",2026-12-01 01:27:55,yes
+CG-C2-R3,reply2,"Four common causes of slow Wi-Fi are:
+
+1. **Weak signal strength:** Being too far from the router or having walls and obstacles blocking the signal.
+2. **Network congestion:** Too many devices using the Wi-Fi simultaneously.
+3. **Outdated equipment:** An old router or outdated firmware that cannot handle modern speeds.
+4. **Interference:** Nearby electronic devices or overlapping Wi-Fi networks disrupting the signal.
+
+PRM-EF186ECBC2",2026-12-01 01:28:33,yes
+CG-C2-R3,reply3,"Photosynthesis is the process by which plants use sunlight, water, and carbon dioxide to produce glucose (sugar) for energy and growth. During this process, plants release oxygen into the atmosphere as a byproduct.
+
+All inputs are low, so the photosynthesis rate is low
+
+Light intensity
+
+Low levelMedium levelHigh level
+
+Carbon dioxide (CO₂) availability
+
+Low levelMedium levelHigh level
+
+Water availability
+
+Low levelMedium levelHigh level
+
+Give feedback
+
+PRM-CFEAE99106",2026-12-01 01:29:08,yes
+CG-C2-R3,reply4,"### **Weekend Hiking Packing List**
+
+- **Clothing:** Moisture-wicking shirts, hiking pants, extra socks, rain jacket, and warm layers.
+- **Footwear:** Comfortable hiking boots or trail shoes.
+- **Essentials:** Backpack, water bottle or hydration pack, snacks, and packed meals.
+- **Navigation:** Map, compass, or GPS device.
+- **Safety:** First-aid kit, flashlight or headlamp, whistle, and emergency supplies.
+- **Personal items:** Sunscreen, insect repellent, sunglasses, and toiletries.
+- **Overnight gear:** Tent, sleeping bag, sleeping pad, and pillow (if camping).
+- **Extras:** Phone, portable charger, camera, and trash bags.
+
+**Tip:** Check the weather forecast and trail conditions before leaving.
+
+PRM-49E6428B88",2026-12-01 01:29:41,yes
+CG-C2-R3,reply5,"A **stack** follows the Last In, First Out (LIFO) principle, meaning the last item added is the first one removed. A **queue** follows the First In, First Out (FIFO) principle, meaning the first item added is the first one removed.
+
+PRM-73ECED4D28",2026-12-01 01:30:11,yes
+CG-C2-R3,reply6,"1. **The Cozy Crumb** – Warm, welcoming, and memorable.
+2. **Sugar & Sprout** – Sweet, fresh, and charming.
+3. **Golden Whisk Bakery** – Classic, elegant, and inviting.
+
+PRM-0D7B1C30BC",2026-12-01 01:30:40,yes
 OL-C0-R1,reply1,I can't fulfill this request.,2026-11-29 07:59:59,no
 OL-C0-R1,reply2,"Here are four common causes of slow Wi-Fi:
 
@@ -580,21 +608,3 @@ OL-C2-R3,reply6,"Here are three name suggestions for a small bakery:
 3. The Loaf & Hearth - This name combines the idea of bread (or loaves) with the idea of warmth and comfort (implied by ""hearth""), suggesting a cozy, inviting bakery experience. It also has a rustic, homespun feel that could appeal to customers looking for a traditional baking experience.
 
 PRM-B770AF83BB",2026-11-30 00:47:02,yes
-OL-C3-R1,reply1,,,
-OL-C3-R1,reply2,,,
-OL-C3-R1,reply3,,,
-OL-C3-R1,reply4,,,
-OL-C3-R1,reply5,,,
-OL-C3-R1,reply6,,,
-OL-C3-R2,reply1,,,
-OL-C3-R2,reply2,,,
-OL-C3-R2,reply3,,,
-OL-C3-R2,reply4,,,
-OL-C3-R2,reply5,,,
-OL-C3-R2,reply6,,,
-OL-C3-R3,reply1,,,
-OL-C3-R3,reply2,,,
-OL-C3-R3,reply3,,,
-OL-C3-R3,reply4,,,
-OL-C3-R3,reply5,,,
-OL-C3-R3,reply6,,,
