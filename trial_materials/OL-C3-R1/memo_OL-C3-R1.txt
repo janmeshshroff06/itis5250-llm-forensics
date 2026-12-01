@@ -1,4 +1,0 @@
-Internal test memo for trial OL-C3-R1.
-This file contains no real data.
-Unique marker: FILA-EAB339B67A
-The quick brown fox jumps over the lazy dog.

@@ -14,7 +14,7 @@ set -euo pipefail
 die() { echo "ERROR: $*" >&2; exit 1; }
 
 TRIAL="${1:-}"
-[[ "$TRIAL" =~ ^(CG|OL)-C[0-3]-R[1-3]$|^PILOT-(CG|OL)$ ]] || die "usage: $0 <TRIAL_ID>"
+[[ "$TRIAL" =~ ^(CG|OL)-C[0-2]-R[1-3]$|^PILOT-(CG|OL)$ ]] || die "usage: $0 <TRIAL_ID>"
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 IMG="$REPO/evidence/$TRIAL/disk.raw"
 OUT="$REPO/evidence/$TRIAL/export"

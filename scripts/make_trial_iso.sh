@@ -15,7 +15,7 @@ set -euo pipefail
 die() { echo "ERROR: $*" >&2; exit 1; }
 
 TRIAL="${1:-}"
-[[ "$TRIAL" =~ ^(CG|OL)-C[0-3]-R[1-3]$ ]] || die "usage: $0 <TRIAL_ID>, e.g. OL-C0-R1"
+[[ "$TRIAL" =~ ^(CG|OL)-C[0-2]-R[1-3]$ ]] || die "usage: $0 <TRIAL_ID>, e.g. OL-C0-R1"
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 TM="$REPO/trial_materials"
 ISO_DIR="${ISO_DIR:-$HOME/itis5250-vms/trial-iso}"

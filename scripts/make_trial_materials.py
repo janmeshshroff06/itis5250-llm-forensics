@@ -14,7 +14,11 @@ import sys
 
 SEED = 5250  # fixed so the same markers can be regenerated
 ENVS = {"CG": "ChatGPT (Chrome)", "OL": "Ollama + Open WebUI"}
-CONDS = ["C0", "C1", "C2", "C3"]
+# The markers come from one seeded random stream, drawn in this order. C3 was
+# dropped (18-trial design, logs/deviations.md) but its draws stay in the stream,
+# so every C0-C2 marker and file hash is unchanged from the original 24-trial set.
+DRAW_CONDS = ["C0", "C1", "C2", "C3"]
+CONDS = ["C0", "C1", "C2"]  # conditions actually run and written out
 REPS = [1, 2, 3]
 
 PROMPTS = [
@@ -48,13 +52,15 @@ def main(out):
 
     rows = []
     for env in ENVS:
-        for cond in CONDS:
+        for cond in DRAW_CONDS:
             for rep in REPS:
                 tid = f"{env}-{cond}-R{rep}"
-                d = os.path.join(out, tid)
-                os.makedirs(d, exist_ok=True)
                 pm = [marker("PRM") for _ in range(6)]
                 fa_m, fb_m = marker("FILA"), marker("FILB")
+                if cond not in CONDS:
+                    continue  # dropped condition: markers drawn, nothing written
+                d = os.path.join(out, tid)
+                os.makedirs(d, exist_ok=True)
 
                 with open(os.path.join(d, "prompts.txt"), "w", encoding="utf-8", newline="\n") as f:
                     for i, (p, m) in enumerate(zip(PROMPTS, pm), 1):

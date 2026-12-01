@@ -3,7 +3,7 @@
 #
 # The preserved original of each trial is a UTM snapshot named after the trial,
 # stored inside the VM's qcow2 disk. Snapshots share unchanged blocks with the
-# baseline, so 12 trials per VM cost a few GB each instead of a full image each.
+# baseline, so 9 trials per VM cost a few GB each instead of a full image each.
 # The raw image is a derived working copy: qemu-img rebuilds it byte-identically
 # from the snapshot, so it can be deleted after scoring and re-created later.
 #
@@ -28,7 +28,7 @@ die() { echo "ERROR: $*" >&2; exit 1; }
 
 CMD="${1:-}"; TRIAL="${2:-}"
 [ -n "$CMD" ] && [ -n "$TRIAL" ] || usage
-[[ "$TRIAL" =~ ^(CG|OL)-C[0-3]-R[1-3]$ || "$TRIAL" =~ ^PILOT-(CG|OL)$ ]] || die "bad trial id: $TRIAL (or PILOT-CG / PILOT-OL for pipeline tests)"
+[[ "$TRIAL" =~ ^(CG|OL)-C[0-2]-R[1-3]$ || "$TRIAL" =~ ^PILOT-(CG|OL)$ ]] || die "bad trial id: $TRIAL (or PILOT-CG / PILOT-OL for pipeline tests)"
 OPERATOR="${3:-$(whoami)}"
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
