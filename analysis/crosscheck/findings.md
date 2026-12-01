@@ -14,11 +14,13 @@ The check covers every raw-disk hit at the `complete` or `normalized` level for 
 |---|---|---|---|
 | CG-C2-R1 | 229 | 228 | 1: `Chrome/User Data/Default/Sessions/Session_13440533697169835` (prompt 1 only) |
 | CG-C2-R2 | 160 | 159 | 1: `Chrome/User Data/Default/Sessions/Session_13440535963722456` (prompt 1 only) |
+| CG-C2-R3 (added after trial 18) | 202 | 200 | 2: `Chrome/User Data/Default/Sessions/Session_13440579967451355` and `Windows/System32/config/systemprofile/AppData/Local/DataSharing/Storage/DSStmp.log` (prompt 1 only, both) |
 
 **Finding:**
 - After "Delete browsing data", every recovered reply, prompts 2–6 and the file markers are found only in **unallocated clusters**, not in any live file.
 - The only allocated copy is prompt 1, which is in Chrome's live `Sessions` file. That file was not cleared. The hit is UTF-16 text, most likely the saved tab's title, which ChatGPT sets from the first prompt.
 - So C2 recovery depends on carving unallocated space. Simply reading the files would find only prompt 1.
+- In CG-C2-R3, the uploaded table's marker was not found anywhere in the image (scored absent), so what survives in unallocated space varies by trial.
 
 ## 2. CG-C1: are the IndexedDB hits live records or deleted ones?
 

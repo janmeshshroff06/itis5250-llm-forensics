@@ -5,8 +5,8 @@ ChatGPT (Chrome),C0,Chrome Sessions,42,3,0,0,3
 ChatGPT (Chrome),C1,Chrome IndexedDB (chatgpt.com),42,18,18,6,42
 ChatGPT (Chrome),C1,Chrome History,42,3,0,0,3
 ChatGPT (Chrome),C1,Chrome Sessions,42,3,0,0,3
-ChatGPT (Chrome),C2,raw image only,27,10,12,3,25
-ChatGPT (Chrome),C2,Chrome Sessions,27,2,0,0,2
+ChatGPT (Chrome),C2,raw image only,41,15,18,4,37
+ChatGPT (Chrome),C2,Chrome Sessions,41,3,0,0,3
 Ollama + Open WebUI,C0,Open WebUI webui.db-wal,42,12,12,0,24
 Ollama + Open WebUI,C0,Open WebUI webui.db,42,6,6,0,12
 Ollama + Open WebUI,C0,Open WebUI uploads/,42,0,0,6,6

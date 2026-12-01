@@ -6,8 +6,8 @@
 | ChatGPT (Chrome) | C1 | Chrome IndexedDB (chatgpt.com) | 42 of 42 | 18 | 18 | 6 |
 | ChatGPT (Chrome) | C1 | Chrome History | 3 of 42 | 3 | 0 | 0 |
 | ChatGPT (Chrome) | C1 | Chrome Sessions | 3 of 42 | 3 | 0 | 0 |
-| ChatGPT (Chrome) | C2 | raw image only | 25 of 27 | 10 | 12 | 3 |
-| ChatGPT (Chrome) | C2 | Chrome Sessions | 2 of 27 | 2 | 0 | 0 |
+| ChatGPT (Chrome) | C2 | raw image only | 37 of 41 | 15 | 18 | 4 |
+| ChatGPT (Chrome) | C2 | Chrome Sessions | 3 of 41 | 3 | 0 | 0 |
 | Ollama + Open WebUI | C0 | Open WebUI webui.db-wal | 24 of 42 | 12 | 12 | 0 |
 | Ollama + Open WebUI | C0 | Open WebUI webui.db | 12 of 42 | 6 | 6 | 0 |
 | Ollama + Open WebUI | C0 | Open WebUI uploads/ | 6 of 42 | 0 | 0 | 6 |

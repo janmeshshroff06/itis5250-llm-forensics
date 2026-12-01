@@ -3,7 +3,7 @@
 Janmesh Shroff, Harsh Bhatewara, Hamsita Tallapragada
 ITIS 5250: Computer Forensics, Fall 2026
 
-> **Draft status.** Preparation is complete. Analysis is drafted from the 17 trials run so far; every number marked `«UPDATE after CG-C2-R3»` changes when trial 18 is scored (re-run `scripts/summarize_results.py` and `scripts/summarize_locations.py`). Related work, Conclusion and Works Cited still contain `«TODO»`. Do not submit with any `«TODO»`, `«UPDATE»` or `«VERIFY»` left.
+> **Draft status.** Preparation and Analysis are complete for all 18 trials. Related work, Conclusion and Works Cited still contain `«TODO»`. Do not submit with any `«TODO»` or `«VERIFY»` left.
 
 ---
 
@@ -95,7 +95,7 @@ A prompt and its reply share a marker. A marker found inside a complete prompt t
 
 ## Analysis
 
-All numbers in this section come from `analysis/results_tables.md`, `analysis/cell_summary.csv`, `analysis/location_table.md`, `analysis/hits/*.csv` and `analysis/crosscheck/findings.md`. Results cover 17 of the 18 trials; CG-C2-R3 is still to be run «UPDATE after CG-C2-R3». CG-C2-R2 is scored out of 13 items: ChatGPT's Free-plan attachment limit was reached before the second file could be uploaded, so that file is not applicable.
+All numbers in this section come from `analysis/results_tables.md`, `analysis/cell_summary.csv`, `analysis/location_table.md`, `analysis/hits/*.csv` and `analysis/crosscheck/findings.md`. Results cover all 18 trials. CG-C2-R2 is scored out of 13 items: ChatGPT's Free-plan attachment limit was reached before the second file could be uploaded, so that file is not applicable.
 
 ### Overall recovery
 
@@ -103,24 +103,24 @@ All numbers in this section come from `analysis/results_tables.md`, `analysis/ce
 |---|---|---|---|---|---|---|
 | ChatGPT (Chrome) | C0 | 3 | 42.9 | 42.9–42.9 | 81.0 | 100.0 |
 | ChatGPT (Chrome) | C1 | 3 | 42.9 | 42.9–42.9 | 85.7 | 100.0 |
-| ChatGPT (Chrome) | C2 | 2 «UPDATE» | 44.5 «UPDATE» | 42.9–46.2 «UPDATE» | 89.0 «UPDATE» | 100.0 «UPDATE» |
+| ChatGPT (Chrome) | C2 | 3 | 44.0 | 42.9–46.2 | 85.5 | 97.6 |
 | Ollama + Open WebUI | C0 | 3 | 100.0 | 100.0–100.0 | 100.0 | 100.0 |
 | Ollama + Open WebUI | C1 | 3 | 88.1 | 85.7–92.9 | 88.1 | 100.0 |
 | Ollama + Open WebUI | C2 | 3 | 85.7 | 85.7–85.7 | 85.7 | 100.0 |
 
 ![Figure 1](../analysis/recovery_chart.png)
 
-**Figure 1.** Percentage of each trial's items recovered complete, by condition. Left: strict score (exact text). Right: normalized score (formatting removed). Dots are individual trials; bars show the range across the repetitions. «UPDATE after CG-C2-R3»
+**Figure 1.** Percentage of each trial's items recovered complete, by condition. Left: strict score (exact text). Right: normalized score (formatting removed). Dots are individual trials; bars show the range across the three repetitions.
 
-Every item in every trial was found at least partially (100% complete or partial in all cells), so no condition removed all trace of any prompt, reply or file from the disk.
+Of the 251 items scored across the 18 trials, 250 were found at least partially. The one exception was the uploaded table in CG-C2-R3, whose marker was not found anywhere on that disk (see Notable observations). Apart from that item, no condition removed all trace of any prompt, reply or file from the disk.
 
 **Positive control (C0).** Open WebUI recovered all 14 items complete in all three trials. ChatGPT reached 6 of 14 under the strict score in every trial and 12, 11 and 11 of 14 under the normalized score. The difference between the two scores is entirely in the replies. ChatGPT keeps its copy of each reply as plain text, with Markdown removed and line breaks collapsed, so a byte-exact search for the copied reply fails even though the text is present. Under either score, the two uploaded files were only ever partial on the ChatGPT side. So 12 of 14 is the most the endpoint offered for ChatGPT even with nothing deleted.
 
 **After application deletion (C1).** Open WebUI recovered 12, 12 and 13 of 14 complete. All prompts and replies remained complete. The uploaded files dropped to partial: their stored originals were deleted, but their markers and text remained in the database's write-ahead log and the vector store. ChatGPT's scores did not change from C0: 6 of 14 strict and 12 of 14 normalized in all three trials.
 
-**After clearing Chrome data (C2).** Open WebUI recovered 12 of 14 complete in all three trials, the same as C1, because its data lives outside Chrome. ChatGPT also kept the same item scores, 6 of 14 and 6 of 13 strict and 12 of 14 and 12 of 13 normalized «UPDATE after CG-C2-R3». But the score hides a change in where the evidence was: after the clear, almost all of it was in unallocated space, as the next section shows.
+**After clearing Chrome data (C2).** Open WebUI recovered 12 of 14 complete in all three trials, the same as C1, because its data lives outside Chrome. ChatGPT's scores were nearly unchanged: 6 of 14, 6 of 13 and 6 of 14 strict, and 12 of 14, 12 of 13 and 11 of 14 normalized. But the score hides a change in where the evidence was: after the clear, almost all of it was in unallocated space, as the next section shows.
 
-Under the strict score, Open WebUI retained more than ChatGPT in every condition (85.7–100% against 42.9–46.2%). Under the normalized score, the environments were close after deletion: 88.1% against 85.7% at C1, and 85.7% against 89.0% at C2 «UPDATE after CG-C2-R3».
+Under the strict score, Open WebUI retained more than ChatGPT in every condition (85.7–100% against 42.9–46.2%). Under the normalized score, the environments were close after deletion: 88.1% against 85.7% at C1, and 85.7% against 85.5% at C2.
 
 ### Where the evidence was found
 
@@ -137,14 +137,14 @@ For each item, the table counts the locations holding the evidence that set its 
 | `vector_db\<id>\data_level0.bin` (vector index files) | 0 | 12 | 14 |
 | `pagefile.sys` | 0 | 1 | 0 |
 
-**ChatGPT in Chrome** (42, 42 and 27 items «UPDATE after CG-C2-R3»):
+**ChatGPT in Chrome** (42, 42 and 41 items):
 
 | Location | C0 | C1 | C2 |
 |---|---|---|---|
 | IndexedDB `https_chatgpt.com_0.indexeddb.leveldb\000004.log` | 42 | 42 | 0 |
-| `Sessions\Session_<n>` | 3 | 3 | 2 |
+| `Sessions\Session_<n>` | 3 | 3 | 3 |
 | `History` | 3 | 3 | 0 |
-| Unallocated space only | 0 | 0 | 25 |
+| Unallocated space only | 0 | 0 | 37 |
 
 **Open WebUI.**
 - In C0, prompts and replies were in the database's write-ahead log, not yet checkpointed into the main `webui.db` file. The exception was OL-C0-R1, where they were in `webui.db`.
@@ -157,14 +157,14 @@ For each item, the table counts the locations holding the evidence that set its 
 - Everything the endpoint held was in Chrome's IndexedDB for chatgpt.com, in the LevelDB write-ahead log `000004.log`. The first prompt was also in `History` and `Sessions`, as the page title, which ChatGPT sets from the first prompt.
 - No hits were found in Chrome's HTTP cache, Code Cache or Local Storage in any trial.
 - **C1:** decoding the log showed what the in-app delete changed. In C0, one live record (`codex.browser.persistedAtomState`) held the whole conversation. After deletion, that record was rewritten without the conversation. No live record held prompts 2–6, the replies or the file markers. The hundreds of hits are older versions of records that LevelDB keeps in its log until compaction. The exception was prompt 1, which stayed in a live record, the composer's prompt history, in all three C1 trials.
-- **C2:** clearing Chrome data removed the chatgpt.com IndexedDB folder; no entry for it, live or deleted, remained in the file system. Of the 27 items scored, 25 were found only in unallocated clusters: 228 of 229 clusters with hits in CG-C2-R1 and 159 of 160 in CG-C2-R2. The remaining 2 were prompt 1, still in a live `Sessions` file, which the clear did not remove.
+- **C2:** clearing Chrome data removed the chatgpt.com IndexedDB folder; no entry for it, live or deleted, remained in the file system. Of the 41 items scored, 37 were found only in unallocated clusters: 228 of 229 clusters with hits in CG-C2-R1, 159 of 160 in CG-C2-R2 and 200 of 202 in CG-C2-R3. Three of the remaining four were prompt 1, still in a live `Sessions` file in each trial, which the clear did not remove. The fourth was CG-C2-R3's table, which was not found at all. In CG-C2-R3, prompt 1 was also in a live Windows system file (see Notable observations).
 
 ### Item types
 
 - **Prompts:** complete in every trial of both environments.
 - **Replies:**
   - Open WebUI: complete in every trial.
-  - ChatGPT: partial under the strict score in every trial. Under the normalized score, all six replies were complete in each trial except CG-C0-R2 and CG-C0-R3 (see Notable observations).
+  - ChatGPT: partial under the strict score in every trial. Under the normalized score, all six replies were complete in each trial except CG-C0-R2, CG-C0-R3 and CG-C2-R3, where reply 3 stayed partial (see Notable observations).
 - **Uploaded files** were the clearest difference between the environments.
   - Open WebUI kept exact copies in `uploads\` until the files were deleted. After deletion, the files were partial in 11 of 12 cases, with their text recoverable from the vector store and the WAL. The exception was OL-C1-R3's memo, which was still complete: its whole text sat in a single vector-store chunk.
   - ChatGPT: no text from either uploaded file was found on the disk in any trial, not even a 40-byte segment. The file markers that made the files "partial" all came from ChatGPT's own summary replies, which quote the marker. The file content itself appears to have stayed on OpenAI's servers.
@@ -174,10 +174,12 @@ For each item, the table counts the locations holding the evidence that set its 
 - **Deleting in Open WebUI is two steps.** Deleting a chat in Open WebUI 0.13.5 did not delete its uploaded files. They remained listed under Settings → Data Controls → Manage Files and had to be deleted there separately. Even then, the files' vector-store collections remained in `chroma.sqlite3`.
 - **Deleting in ChatGPT is one step.** ChatGPT's delete dialog offered "Also delete files uploaded or created in this chat", ticked by default. The Library and Data controls had no separate list of uploaded files, so nothing further could be deleted from the interface.
 - **Vector-index files hold copies of the conversation.** In OL-C1-R3 and OL-C2-R2, one of the vector-index files (`data_level0.bin`, in a collection created for an uploaded file) contained a complete Ollama `/api/chat` request: the whole conversation as JSON. This happened in 2 of the 16 index files examined. The index appeared unused (its link-list file was empty), and the bytes are inside the file's valid data, not slack space. The most likely cause is that the index library writes its memory buffer to disk without clearing it first, so earlier contents of the Open WebUI process's memory end up in the file. That explanation is an inference, not proven. The copy sits in a live file that deleting the chat does not remove. It explains OL-C1-R3's 13 of 14.
-- **The local model often did not repeat the marker.** Llama 3.2 3B left the marker out of 29 of its 54 replies: 9 of 18 at C0, 8 of 18 at C1 and 12 of 18 at C2. Many of these replies were short refusals such as "I can't fulfill this request." Such replies were still scored by matching their full logged text, but a short generic refusal is weak evidence, because the phrase is not unique to the trial. ChatGPT included the marker in all 48 of its logged replies.
-- **Interactive replies.** In CG-C0-R2 and CG-C0-R3, ChatGPT answered prompt 3 with an interactive diagram. The copy button's text included the diagram's control labels, which the stored copy did not have, so reply 3 stayed partial under both scores. Checking by hand confirmed that the full answer text was present in IndexedDB.
-- **Attachment limit.** In CG-C2-R2, ChatGPT's Free plan refused the second upload ("You're out of attachments for now"). The trial was completed without it, and that file is excluded from the trial's denominator.
-- **Repetitions agreed closely.** Within each cell, trials differed by at most one item. The only differences were OL-C1-R3 (the vector-index copy), the two CG-C0 interactive replies and CG-C2-R2's missing upload.
+- **The local model often did not repeat the marker.** Llama 3.2 3B left the marker out of 29 of its 54 replies: 9 of 18 at C0, 8 of 18 at C1 and 12 of 18 at C2. Many of these replies were short refusals such as "I can't fulfill this request." Such replies were still scored by matching their full logged text, but a short generic refusal is weak evidence, because the phrase is not unique to the trial. ChatGPT included the marker in all 54 of its logged replies.
+- **Interactive replies.** In CG-C0-R2, CG-C0-R3 and CG-C2-R3, ChatGPT answered prompt 3 with an interactive diagram. The copy button's text included the diagram's control labels, which the stored copy did not have, so reply 3 stayed partial under both scores. Checking by hand confirmed that the full answer text was present: in IndexedDB for the C0 trials, and in the raw image for CG-C2-R3.
+- **Attachment limit.** In CG-C2-R2, ChatGPT's Free plan refused the second upload ("You're out of attachments for now"). The trial was completed without it, and that file is excluded from the trial's denominator. CG-C2-R3 was run after the limit reset, and both of its uploads were accepted.
+- **Unallocated space is not guaranteed.** In CG-C2-R3, the table was uploaded and summarized normally, but after the Chrome clear its marker was not found anywhere in the disk image, so the item scored absent. In the other two C2 trials, the same kind of record survived in unallocated clusters. Carving freed space recovers what has not yet been reused, and which records survive varies from trial to trial.
+- **A Windows system file held prompt 1.** In CG-C2-R3, prompt 1 was also found in a live file of the Windows Data Sharing service, `C:\Windows\System32\config\systemprofile\AppData\Local\DataSharing\Storage\DSStmp.log`. Prompts were pasted into the VM through the shared clipboard, so this copy may come from the clipboard rather than from Chrome; that is an inference. It does not change any score, because prompt 1 was also in Chrome's `Sessions` file.
+- **Repetitions agreed closely.** Within each cell, trials differed by at most one item. The only differences were OL-C1-R3 (the vector-index copy), the interactive replies in CG-C0-R2, CG-C0-R3 and CG-C2-R3, CG-C2-R2's missing upload and CG-C2-R3's unrecovered table.
 
 ### Supplemental: memory
 

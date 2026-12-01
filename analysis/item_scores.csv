@@ -111,6 +111,20 @@ CG-C2-R2,CG,C2,2,prompt6,prompt,complete,44,disk.raw,,complete,
 CG-C2-R2,CG,C2,2,reply6,reply,partial,8,disk.raw,,complete,disk.raw
 CG-C2-R2,CG,C2,2,fileA,file,partial,4,disk.raw,,partial,
 CG-C2-R2,CG,C2,2,fileB,file,n/a,0,,not uploaded: ChatGPT Free attachment limit reached (logs/deviations.md); scanner result was absent; excluded from denominator,n/a,
+CG-C2-R3,CG,C2,3,prompt1,prompt,complete,1426,disk.raw; export/Users/trialuser/AppData/Local/Google/Chrome/User Data/Default/Sessions/Session_13440579967451355,,complete,
+CG-C2-R3,CG,C2,3,reply1,reply,partial,804,disk.raw,,complete,disk.raw
+CG-C2-R3,CG,C2,3,prompt2,prompt,complete,330,disk.raw,,complete,
+CG-C2-R3,CG,C2,3,reply2,reply,partial,308,disk.raw,,complete,disk.raw
+CG-C2-R3,CG,C2,3,prompt3,prompt,complete,308,disk.raw,,complete,
+CG-C2-R3,CG,C2,3,reply3,reply,partial,227,disk.raw,,partial,
+CG-C2-R3,CG,C2,3,prompt4,prompt,complete,189,disk.raw,,complete,
+CG-C2-R3,CG,C2,3,reply4,reply,partial,142,disk.raw,,complete,disk.raw
+CG-C2-R3,CG,C2,3,prompt5,prompt,complete,160,disk.raw,,complete,
+CG-C2-R3,CG,C2,3,reply5,reply,partial,140,disk.raw,,complete,disk.raw
+CG-C2-R3,CG,C2,3,prompt6,prompt,complete,117,disk.raw,,complete,
+CG-C2-R3,CG,C2,3,reply6,reply,partial,49,disk.raw,,complete,disk.raw
+CG-C2-R3,CG,C2,3,fileA,file,partial,8,disk.raw,,partial,
+CG-C2-R3,CG,C2,3,fileB,file,absent,0,,,absent,
 OL-C0-R1,OL,C0,1,prompt1,prompt,complete,48,disk.raw; export/webui.db,,complete,
 OL-C0-R1,OL,C0,1,reply1,reply,complete,40,disk.raw; export/webui.db,,complete,
 OL-C0-R1,OL,C0,1,prompt2,prompt,complete,37,disk.raw; export/webui.db,,complete,
