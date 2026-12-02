@@ -3,7 +3,7 @@
 Janmesh Shroff, Harsh Bhatewara, Hamsita Tallapragada
 ITIS 5250: Computer Forensics, Fall 2026
 
-> **Draft status.** Preparation and Analysis are complete for all 18 trials. Related work, Conclusion and Works Cited still contain `«TODO»`. Do not submit with any `«TODO»` or `«VERIFY»` left.
+> **Draft status.** Preparation and Analysis are complete for all 18 trials. Related work and Works Cited still contain `«TODO»`. Do not submit with any `«TODO»` or `«VERIFY»` left.
 
 ---
 
@@ -11,7 +11,7 @@ ITIS 5250: Computer Forensics, Fall 2026
 
 Large language model (LLM) chat assistants have become everyday tools, and users routinely paste personal, business and source-code content into them and attach files for analysis. When a user deletes a conversation, they reasonably expect it to be gone. For a forensic examiner, the opposite question matters: after deletion, what does the endpoint still hold, and where?
 
-Two deployment models answer that question very differently. A cloud assistant such as **ChatGPT** stores conversations on the provider's servers and reaches the user through a browser, so anything left on the endpoint is a by-product of the browser: HTTP cache entries, Local Storage, IndexedDB, session files, history, and operating-system paging. A **local** assistant such as **Ollama** serving Llama 3.2 3B behind **Open WebUI** keeps everything on the endpoint by design. Conversations live in a SQLite database (`webui.db`), uploaded files are stored in an uploads folder, and their text is also split into chunks in a local vector store. Deleting a record from SQLite does not necessarily overwrite it: freed pages, the write-ahead log (WAL) and unallocated disk space can all retain the old bytes (SQLite, "Database File Format"; «VERIFY»).
+Two deployment models answer that question very differently. A cloud assistant such as **ChatGPT** stores conversations on the provider's servers and reaches the user through a browser, so anything left on the endpoint is a by-product of the browser: HTTP cache entries, Local Storage, IndexedDB, session files, history, and operating-system paging. A **local** assistant such as **Ollama** serving Llama 3.2 3B behind **Open WebUI** keeps everything on the endpoint by design. Conversations live in a SQLite database (`webui.db`), uploaded files are stored in an uploads folder, and their text is also split into chunks in a local vector store. Deleting a record from SQLite does not necessarily overwrite it: freed pages, the write-ahead log (WAL) and unallocated disk space can all retain the old bytes (SQLite, "Pragma Statements"; SQLite, "Write-Ahead Logging").
 
 This project measures that difference under controlled conditions.
 
@@ -205,11 +205,28 @@ Memory was not captured. UTM offers no equivalent of the memory-dump command pla
 
 ## Conclusion
 
-«TODO: 1 paragraph. Answer the research question directly with the numbers: is H0 rejected descriptively? Which environment retained more, and from which artifacts?»
+Under the strict score, the local environment retained more in every condition. Ollama with Open WebUI recovered 100%, 88.1% and 85.7% of items complete at C0, C1 and C2, against 42.9%, 42.9% and 44.0% for ChatGPT in Chrome. H0 is therefore rejected descriptively, and the results support H1. With only three repetitions per cell, this is a descriptive result, not a statistical test.
 
-«TODO: 1 paragraph of implications for investigators (where to look first on each stack) and for users (what deletion does and does not remove on the endpoint).»
+The normalized score shows where the difference lies. Once Markdown and whitespace are ignored, prompts and replies were recovered at almost the same rate after deletion: 88.1% against 85.7% at C1, and 85.7% against 85.5% at C2. The environments differed less in how much conversation text survived than in what was kept and where:
+- **Uploaded files:** Open WebUI stored exact copies of uploaded files, and after deletion their text remained in its vector store and write-ahead log. No text of an uploaded file was ever found on the ChatGPT endpoint, only the markers quoted in ChatGPT's own summaries.
+- **Where the evidence stayed:** Open WebUI's evidence stayed in live, allocated files (`webui.db-wal` and `vector_db\`) through both deletion steps. ChatGPT's evidence survived the in-app delete only as superseded records in the IndexedDB LevelDB log. After the Chrome clear, it survived almost only in unallocated space (37 of 41 items), where recovery is not guaranteed: one uploaded file's trace was lost entirely.
 
-«TODO: 1–2 sentences on future work, e.g. physical SSDs with TRIM, other local front-ends, the ChatGPT desktop app, and longer delays.»
+**For investigators.**
+- **Open WebUI:** look first in `webui.db-wal`, `vector_db\chroma.sqlite3` and the vector-index files under `vector_db\`, and in `uploads\` if the files were not deleted. Deleting chats or clearing the browser does not remove these.
+- **ChatGPT in Chrome:**
+  - Look first in the chatgpt.com IndexedDB folder. Decode its `.log` file record by record, because deleted conversations remain as superseded versions until compaction.
+  - Check `Sessions` and `History`, which keep the chat title, and with it the first prompt.
+  - Search ChatGPT text in normalized form, without Markdown, or matches will be missed.
+  - If the browser data has been cleared, acquire the disk quickly and carve unallocated space, since what remains there is overwritten as the system keeps running.
+
+**For users.** Deleting a chat in either application did not remove it from the computer within 10 minutes:
+- **Open WebUI:** the conversation stays in its database files, and uploaded files need a separate deletion. Even then, their text stays in the vector store.
+- **ChatGPT:** the in-app delete left the conversation in Chrome's storage. Clearing browsing data removed the files but left most of the content recoverable from free disk space. The first prompt survived every step in Chrome's session file, most likely as the tab's title.
+
+**Future work.** Further studies could test:
+- the reboot condition (C3) that was dropped here, and longer delays between deletion and imaging
+- physical SSDs with TRIM, and memory capture
+- other local front-ends and the ChatGPT desktop app, including whether those clients store uploaded files on the endpoint
 
 ---
 
@@ -217,12 +234,12 @@ Memory was not captured. UTM offers no equivalent of the memory-dump command pla
 
 Kent, Karen, et al. *Guide to Integrating Forensic Techniques into Incident Response*. NIST Special Publication 800-86, National Institute of Standards and Technology, 2006.
 
-Ollama. *Ollama*. GitHub, github.com/ollama/ollama. Accessed «TODO date».
+Ollama. *Ollama*. GitHub, github.com/ollama/ollama. Accessed 1 Dec. 2026.
 
-Open WebUI. *Open WebUI Documentation*. docs.openwebui.com. Accessed «TODO date».
+Open WebUI. *Open WebUI Documentation*. docs.openwebui.com. Accessed 1 Dec. 2026.
 
-SQLite. "Database File Format." *SQLite*, sqlite.org/fileformat.html. Accessed «TODO date».
+SQLite. "Pragma Statements Supported by SQLite." *SQLite*, sqlite.org/pragma.html. Accessed 1 Dec. 2026.
 
-SQLite. "Write-Ahead Logging." *SQLite*, sqlite.org/wal.html. Accessed «TODO date».
+SQLite. "Write-Ahead Logging." *SQLite*, sqlite.org/wal.html. Accessed 1 Dec. 2026.
 
 «TODO: add every reference from the proposal in MLA 9 format, in alphabetical order, including the Murtuza source with corrected details.»
