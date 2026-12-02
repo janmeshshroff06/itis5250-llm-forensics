@@ -3,7 +3,7 @@
 Janmesh Shroff, Harsh Bhatewara, Hamsita Tallapragada
 ITIS 5250: Computer Forensics, Fall 2026
 
-> **Draft status.** Preparation and Analysis are complete for all 18 trials. Related work and Works Cited still contain `«TODO»`. Do not submit with any `«TODO»` or `«VERIFY»` left.
+> **Draft status.** Preparation and Analysis are complete for all 18 trials. Related work, Conclusion and Works Cited still contain `«TODO»`. Do not submit with any `«TODO»` or `«VERIFY»` left.
 
 ---
 
@@ -205,28 +205,11 @@ Memory was not captured. UTM offers no equivalent of the memory-dump command pla
 
 ## Conclusion
 
-Under the strict score, the local environment retained more in every condition. Ollama with Open WebUI recovered 100%, 88.1% and 85.7% of items complete at C0, C1 and C2, against 42.9%, 42.9% and 44.0% for ChatGPT in Chrome. H0 is therefore rejected descriptively, and the results support H1. With only three repetitions per cell, this is a descriptive result, not a statistical test.
+«TODO: 1 paragraph. Answer the research question directly with the numbers: is H0 rejected descriptively? Which environment retained more, and from which artifacts?»
 
-The normalized score shows where the difference lies. Once Markdown and whitespace are ignored, prompts and replies were recovered at almost the same rate after deletion: 88.1% against 85.7% at C1, and 85.7% against 85.5% at C2. The environments differed less in how much conversation text survived than in what was kept and where:
-- **Uploaded files:** Open WebUI stored exact copies of uploaded files, and after deletion their text remained in its vector store and write-ahead log. No text of an uploaded file was ever found on the ChatGPT endpoint, only the markers quoted in ChatGPT's own summaries.
-- **Where the evidence stayed:** Open WebUI's evidence stayed in live, allocated files (`webui.db-wal` and `vector_db\`) through both deletion steps. ChatGPT's evidence survived the in-app delete only as superseded records in the IndexedDB LevelDB log. After the Chrome clear, it survived almost only in unallocated space (37 of 41 items), where recovery is not guaranteed: one uploaded file's trace was lost entirely.
+«TODO: 1 paragraph of implications for investigators (where to look first on each stack) and for users (what deletion does and does not remove on the endpoint).»
 
-**For investigators.**
-- **Open WebUI:** look first in `webui.db-wal`, `vector_db\chroma.sqlite3` and the vector-index files under `vector_db\`, and in `uploads\` if the files were not deleted. Deleting chats or clearing the browser does not remove these.
-- **ChatGPT in Chrome:**
-  - Look first in the chatgpt.com IndexedDB folder. Decode its `.log` file record by record, because deleted conversations remain as superseded versions until compaction.
-  - Check `Sessions` and `History`, which keep the chat title, and with it the first prompt.
-  - Search ChatGPT text in normalized form, without Markdown, or matches will be missed.
-  - If the browser data has been cleared, acquire the disk quickly and carve unallocated space, since what remains there is overwritten as the system keeps running.
-
-**For users.** Deleting a chat in either application did not remove it from the computer within 10 minutes:
-- **Open WebUI:** the conversation stays in its database files, and uploaded files need a separate deletion. Even then, their text stays in the vector store.
-- **ChatGPT:** the in-app delete left the conversation in Chrome's storage. Clearing browsing data removed the files but left most of the content recoverable from free disk space. The first prompt survived every step in Chrome's session file, most likely as the tab's title.
-
-**Future work.** Further studies could test:
-- the reboot condition (C3) that was dropped here, and longer delays between deletion and imaging
-- physical SSDs with TRIM, and memory capture
-- other local front-ends and the ChatGPT desktop app, including whether those clients store uploaded files on the endpoint
+«TODO: 1–2 sentences on future work, e.g. physical SSDs with TRIM, other local front-ends, the ChatGPT desktop app, and longer delays.»
 
 ---
 
