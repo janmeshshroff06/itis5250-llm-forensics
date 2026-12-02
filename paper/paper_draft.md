@@ -11,7 +11,7 @@ ITIS 5250: Computer Forensics, Fall 2026
 
 Large language model (LLM) chat assistants have become everyday tools, and users routinely paste personal, business and source-code content into them and attach files for analysis. When a user deletes a conversation, they reasonably expect it to be gone. For a forensic examiner, the opposite question matters: after deletion, what does the endpoint still hold, and where?
 
-Two deployment models answer that question very differently. A cloud assistant such as **ChatGPT** stores conversations on the provider's servers and reaches the user through a browser, so anything left on the endpoint is a by-product of the browser: HTTP cache entries, Local Storage, IndexedDB, session files, history, and operating-system paging. A **local** assistant such as **Ollama** serving Llama 3.2 3B behind **Open WebUI** keeps everything on the endpoint by design. Conversations live in a SQLite database (`webui.db`), uploaded files are stored in an uploads folder, and their text is also split into chunks in a local vector store. Deleting a record from SQLite does not necessarily overwrite it: freed pages, the write-ahead log (WAL) and unallocated disk space can all retain the old bytes (SQLite, "Database File Format"; «VERIFY»).
+Two deployment models answer that question very differently. A cloud assistant such as **ChatGPT** stores conversations on the provider's servers and reaches the user through a browser, so anything left on the endpoint is a by-product of the browser: HTTP cache entries, Local Storage, IndexedDB, session files, history, and operating-system paging. A **local** assistant such as **Ollama** serving Llama 3.2 3B behind **Open WebUI** keeps everything on the endpoint by design. Conversations live in a SQLite database (`webui.db`), uploaded files are stored in an uploads folder, and their text is also split into chunks in a local vector store. Deleting a record from SQLite does not necessarily overwrite it: freed pages, the write-ahead log (WAL) and unallocated disk space can all retain the old bytes (SQLite, "Pragma Statements"; SQLite, "Write-Ahead Logging").
 
 This project measures that difference under controlled conditions.
 
@@ -234,12 +234,12 @@ The normalized score shows where the difference lies. Once Markdown and whitespa
 
 Kent, Karen, et al. *Guide to Integrating Forensic Techniques into Incident Response*. NIST Special Publication 800-86, National Institute of Standards and Technology, 2006.
 
-Ollama. *Ollama*. GitHub, github.com/ollama/ollama. Accessed «TODO date».
+Ollama. *Ollama*. GitHub, github.com/ollama/ollama. Accessed 1 Dec. 2026.
 
-Open WebUI. *Open WebUI Documentation*. docs.openwebui.com. Accessed «TODO date».
+Open WebUI. *Open WebUI Documentation*. docs.openwebui.com. Accessed 1 Dec. 2026.
 
-SQLite. "Database File Format." *SQLite*, sqlite.org/fileformat.html. Accessed «TODO date».
+SQLite. "Pragma Statements Supported by SQLite." *SQLite*, sqlite.org/pragma.html. Accessed 1 Dec. 2026.
 
-SQLite. "Write-Ahead Logging." *SQLite*, sqlite.org/wal.html. Accessed «TODO date».
+SQLite. "Write-Ahead Logging." *SQLite*, sqlite.org/wal.html. Accessed 1 Dec. 2026.
 
 «TODO: add every reference from the proposal in MLA 9 format, in alphabetical order, including the Murtuza source with corrected details.»
